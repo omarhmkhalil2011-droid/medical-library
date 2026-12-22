@@ -1,0 +1,1326 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="المكتبة الطبية — رف كتب وأدراج وخزانة تخصصات طبية تفاعلية بالعربية: تاريخ الطب، الأطباء، 15 تخصصًا بتجارب وحاسبات، اختبار وبطاقات تعلم.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230e2240'/%3E%3Cpath d='M42 22h16v20h20v16H58v20H42V58H22V42h20z' fill='%23c9a24b'/%3E%3C/svg%3E">
+<title>المكتبة الطبية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0e2240; --navy2:#123a5f; --gold:#c9a24b; --gold2:#a9822f;
+  --cream:#f7efdd; --paper:#fffaf0; --teal:#1b9aaa; --ink:#1d2733;
+  --muted:#5b6a7a; --wood:#6b4226; --wood2:#8a5a33; --red:#c0392b;
+  --line:#e3d5b8; --shadow:0 10px 30px rgba(14,34,64,.16);
+  --bottom-padding:0px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.75;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3,.serif{font-family:Amiri,"IBM Plex Sans Arabic",serif}
+button,input,select{font:inherit}
+button{cursor:pointer;min-height:40px}
+a{color:var(--navy2)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+/* hero */
+.hero{background:radial-gradient(900px 420px at 85% -10%,#1d4e79 0,transparent 60%),linear-gradient(160deg,var(--navy),var(--navy2) 70%);color:var(--cream);padding:38px 0 30px;border-bottom:6px solid var(--gold)}
+.hero .badge{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(201,162,75,.65);color:#ecd9a8;border-radius:999px;padding:4px 14px;font-size:.9rem}
+.hero h1{font-size:clamp(2.4rem,7vw,4rem);margin:10px 0 4px;line-height:1.25}
+.hero h1 .gold{color:var(--gold)}
+.hero p.lead{margin:0 0 20px;color:#dbe6f2;max-width:640px;font-size:1.08rem}
+.searchbar{position:relative;max-width:640px}
+.searchbar input{width:100%;padding:14px 48px 14px 16px;border-radius:14px;border:2px solid var(--gold);background:#fff;color:var(--ink);font-size:1.05rem;outline:none}
+.searchbar input:focus{box-shadow:0 0 0 4px rgba(201,162,75,.35)}
+.searchbar .ico{position:absolute;inset-inline-start:16px;top:50%;transform:translateY(-50%);font-size:1.2rem;pointer-events:none}
+.results{position:absolute;inset-inline:0;top:calc(100% + 8px);background:#fff;color:var(--ink);border-radius:14px;box-shadow:var(--shadow);overflow:hidden;z-index:40;max-height:60vh;overflow-y:auto}
+.results button{display:block;width:100%;text-align:right;background:none;border:0;border-bottom:1px solid #f0e6cf;padding:12px 16px}
+.results button:hover{background:var(--paper)}
+.results .r-kind{color:var(--gold2);font-size:.82rem;font-weight:700}
+.results .r-title{font-weight:700}
+.results .r-snip{color:var(--muted);font-size:.9rem;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.results .none{padding:16px;color:var(--muted)}
+.hero-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:22px;align-items:start}
+.fact{background:rgba(247,239,221,.08);border:1px solid rgba(201,162,75,.5);border-radius:16px;padding:18px}
+.fact h2{margin:0 0 6px;font-size:1.25rem;color:#ecd9a8}
+.fact p{margin:0 0 12px;color:#f2ead6}
+.fact button,.btn{background:var(--gold);color:var(--navy);border:0;border-radius:10px;padding:8px 18px;font-weight:700}
+.fact button:hover,.btn:hover{background:#dcb968}
+.btn.ghost{background:transparent;color:var(--navy);border:2px solid var(--gold)}
+.btn.teal{background:var(--teal);color:#fff}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.stats span{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:4px 14px;font-size:.92rem}
+.disclaimer{background:#fdf3d7;border-bottom:1px solid var(--line);color:#6d5510;font-size:.95rem}
+.disclaimer .wrap{padding-top:10px;padding-bottom:10px}
+/* sections */
+section.block{padding:34px 0 8px}
+.sec-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.sec-head h2{font-size:clamp(1.7rem,4.5vw,2.3rem);margin:0;color:var(--navy)}
+.sec-head p{margin:0;color:var(--muted)}
+.rule{height:3px;background:linear-gradient(90deg,var(--gold),transparent);border-radius:3px;margin:10px 0 22px}
+/* wooden shelf */
+.shelf{background:linear-gradient(180deg,var(--wood2),var(--wood));border-radius:18px;padding:22px 22px 14px;box-shadow:var(--shadow),inset 0 2px 0 rgba(255,255,255,.25)}
+.shelf-row{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.plank{height:16px;margin:14px -8px 16px;background:linear-gradient(180deg,#9a683c,#5d3a1f);border-radius:4px;box-shadow:0 6px 10px rgba(0,0,0,.35)}
+.book{border:0;border-radius:8px 14px 14px 8px;padding:20px 16px 16px;text-align:center;position:relative;min-height:196px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;box-shadow:inset 6px 0 0 rgba(0,0,0,.18),inset -2px 0 0 rgba(255,255,255,.25),0 8px 16px rgba(0,0,0,.3);transition:transform .18s ease}
+.book:hover{transform:translateY(-6px) rotate(-.6deg)}
+.book .frame{border:1.5px solid currentColor;opacity:.95;border-radius:6px;padding:14px 10px;width:100%}
+.book .b-ico{font-size:1.7rem;line-height:1}
+.book .b-title{font-family:Amiri,serif;font-size:1.35rem;font-weight:700;line-height:1.5}
+.book .b-tag{font-size:.88rem;opacity:.85}
+.book .b-count{font-size:.8rem;border:1px solid currentColor;border-radius:999px;padding:1px 12px;opacity:.9}
+/* drawers */
+.drawers{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.drawer{background:linear-gradient(180deg,#fdf6e3,#f1e2c2);border:2px solid var(--wood2);border-radius:12px;padding:20px 14px 16px;text-align:center;box-shadow:inset 0 0 0 4px rgba(138,90,51,.12),0 6px 14px rgba(107,66,38,.18);transition:transform .18s ease;color:var(--ink)}
+.drawer:hover{transform:translateY(-4px)}
+.drawer .d-ico{font-size:1.8rem}
+.drawer .d-title{font-family:Amiri,serif;font-weight:700;font-size:1.22rem;color:var(--navy);line-height:1.5}
+.drawer .d-tag{color:var(--muted);font-size:.88rem}
+.drawer .knob{width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e8c877,var(--gold2));margin:12px auto 0;box-shadow:0 2px 4px rgba(0,0,0,.35)}
+/* specialties */
+.spec-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.spec{background:#fff;border:1px solid var(--line);border-top:6px solid var(--c,#999);border-radius:14px;padding:16px 12px;text-align:center;box-shadow:0 4px 12px rgba(14,34,64,.07);transition:transform .18s ease;color:var(--ink)}
+.spec:hover{transform:translateY(-4px)}
+.spec .s-ico{font-size:2rem;line-height:1.2}
+.spec .s-title{font-weight:700;color:var(--navy);line-height:1.5}
+.spec .s-tag{color:var(--muted);font-size:.85rem}
+/* progress + favorites */
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 4px 14px rgba(14,34,64,.06)}
+.progress-track{height:14px;background:#efe4c8;border-radius:999px;overflow:hidden}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));border-radius:999px;transition:width .4s ease}
+.fav-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.fav-chip{background:var(--paper);border:1px solid var(--gold);color:var(--navy);border-radius:999px;padding:6px 14px;font-weight:600}
+.empty{color:var(--muted)}
+/* quiz */
+.quiz-q{font-size:1.2rem;font-weight:700;color:var(--navy);margin:6px 0 14px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:12px 16px;text-align:right;font-weight:600;color:var(--ink)}
+.opt:hover:not(:disabled){border-color:var(--gold)}
+.opt.correct{background:#e2f4e4;border-color:#2e9e4f}
+.opt.wrong{background:#fbe4e1;border-color:var(--red)}
+.opt:disabled{cursor:default;opacity:.95}
+.quiz-meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:var(--muted);font-size:.95rem}
+.stars{font-size:1.5rem;letter-spacing:4px;color:var(--gold)}
+.explain{background:#eef7f8;border:1px solid #bfe3e8;border-radius:12px;padding:12px 16px;margin-top:14px}
+/* flashcards */
+.flash-wrap{display:flex;flex-direction:column;align-items:center;gap:14px}
+.flash{width:min(520px,100%);height:240px;perspective:900px;background:none;border:0;padding:0}
+.flash-inner{position:relative;width:100%;height:100%;transition:transform .55s ease;transform-style:preserve-3d}
+.flash.flipped .flash-inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:22px;text-align:center;box-shadow:var(--shadow)}
+.face.front{background:linear-gradient(150deg,var(--navy),var(--navy2));color:var(--cream);border:2px solid var(--gold)}
+.face.back{background:#fff;color:var(--ink);border:2px solid var(--teal);transform:rotateY(180deg)}
+.face .term{font-family:Amiri,serif;font-size:1.9rem;font-weight:700}
+.face .hint{color:#ecd9a8}
+.face .tap{font-size:.85rem;opacity:.8}
+.flash-nav{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center}
+/* detail overlay */
+.overlay{position:fixed;inset:0;background:rgba(10,22,40,.62);z-index:80;display:none;overflow-y:auto;padding:18px 12px calc(30px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.overlay.open{display:block}
+.sheet{background:var(--paper);max-width:860px;margin:0 auto;border-radius:20px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.sheet-head{padding:26px 26px 20px;color:var(--cream);position:relative}
+.sheet-head h2{margin:0 0 4px;font-size:2rem;line-height:1.4}
+.sheet-head .tag{color:#ecd9a8;font-weight:600}
+.sheet-head p{margin:10px 0 0;color:#e8eef6}
+.close-btn{position:absolute;top:16px;inset-inline-end:16px;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.12);color:#fff;font-size:1.15rem}
+.sheet-body{padding:22px 26px 30px}
+.card-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.mcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;position:relative}
+.mcard h3{margin:0 0 2px;color:var(--navy);font-size:1.2rem;line-height:1.5;padding-inline-end:38px}
+.mcard .meta{color:var(--gold2);font-weight:700;font-size:.88rem}
+.mcard p{margin:8px 0 0;color:#39485a}
+.fav-btn{position:absolute;top:10px;inset-inline-end:10px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--paper);font-size:1.05rem;color:#b9a678}
+.fav-btn.on{background:#fdf3d7;color:var(--gold2);border-color:var(--gold)}
+.read-btn{margin-top:12px;background:none;border:1.5px solid var(--teal);color:#0f6b76;border-radius:999px;padding:4px 16px;font-weight:700;font-size:.9rem}
+.read-btn.done{background:var(--teal);color:#fff}
+/* timeline */
+.timeline{position:relative;margin-inline-start:14px;padding-inline-start:26px;border-inline-start:3px solid var(--gold)}
+.timeline .mcard{margin-bottom:14px}
+.timeline .mcard::before{content:"";position:absolute;inset-inline-start:-36px;top:22px;width:15px;height:15px;border-radius:50%;background:var(--gold);border:3px solid var(--paper);box-shadow:0 0 0 2px var(--gold2)}
+/* specialty detail */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:#eef7f8;border:1px solid #bfe3e8;color:#0f5b64;border-radius:999px;padding:4px 14px;font-weight:600;font-size:.92rem}
+.sub-h{color:var(--navy);font-size:1.35rem;margin:24px 0 10px}
+.ref-box{background:#fff;border:1px dashed var(--gold);border-radius:14px;padding:14px 18px;margin-top:18px}
+.widget{background:linear-gradient(160deg,#fff,#fdf6e3);border:2px solid var(--gold);border-radius:16px;padding:20px;margin-top:22px}
+.widget h3{margin:0 0 4px;color:var(--navy);font-size:1.3rem}
+.widget .w-note{color:var(--muted);font-size:.9rem;margin:0 0 14px}
+.widget label{display:block;font-weight:600;margin:10px 0 4px}
+.widget input[type=number],.widget input[type=date],.widget select{width:100%;max-width:320px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.widget .out{margin-top:14px;background:#eef7f8;border:1px solid #bfe3e8;border-radius:12px;padding:12px 16px;font-weight:600;color:#0c4a52;min-height:24px}
+.widget .out:empty{display:none}
+.big-tap{width:100%;padding:26px;border-radius:14px;border:2px dashed var(--teal);background:#eef7f8;font-size:1.15rem;font-weight:700;color:#0c4a52}
+.eye-line{text-align:center;font-weight:700;letter-spacing:14px;color:var(--navy);direction:ltr;line-height:1.5}
+.breath-circle{width:130px;height:130px;border-radius:50%;margin:16px auto;background:radial-gradient(circle at 40% 35%,#7fd4de,var(--teal));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:1.2rem;transition:transform 4s ease-in-out}
+.site-card{display:flex;justify-content:space-between;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px;flex-wrap:wrap}
+.site-card h3{margin:0;color:var(--navy)}
+.site-card p{margin:4px 0;color:#39485a}
+.site-card .lang{color:var(--gold2);font-weight:700;font-size:.88rem}
+.visit{background:var(--navy);color:var(--cream);text-decoration:none;border-radius:10px;padding:10px 20px;font-weight:700;display:inline-block}
+footer{margin-top:44px;background:var(--navy);color:#cdd9e8;padding:28px 0 calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+footer .gold{color:var(--gold);font-family:Amiri,serif;font-size:1.3rem}
+@media (max-width:900px){.spec-grid{grid-template-columns:repeat(3,1fr)}.drawers{grid-template-columns:repeat(2,1fr)}.hero-grid{grid-template-columns:1fr}}
+@media (max-width:640px){
+  .shelf-row{grid-template-columns:1fr 1fr;gap:12px}
+  .book{min-height:168px;padding:14px 10px}.book .b-title{font-size:1.12rem}
+  .card-grid,.opts{grid-template-columns:1fr}
+  .spec-grid{grid-template-columns:repeat(2,1fr)}
+  .sheet-head,.sheet-body{padding-inline:18px}
+  .shelf{padding:16px 14px 8px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="badge">✚ مكتبة عربية تفاعلية لتبسيط الطب</span>
+      <h1>المكتبة <span class="gold">الطبية</span></h1>
+      <p class="lead">رفّ كتب وأدراج وخزانة تخصصات: افتح أي كتاب، جرّب الحاسبات والتجارب، والعب الاختبار وبطاقات التعلم — كل ده في صفحة واحدة.</p>
+      <div class="searchbar">
+        <span class="ico" aria-hidden="true">🔍</span>
+        <input id="search" type="search" placeholder="ابحث عن مرض، طبيب، تخصص، معلومة…" aria-label="بحث في المكتبة" autocomplete="off">
+        <div class="results" id="results" hidden></div>
+      </div>
+      <div class="stats" id="stats"></div>
+    </div>
+    <aside class="fact" aria-label="معلومة اليوم">
+      <h2>💡 معلومة اليوم</h2>
+      <p id="dailyFact"></p>
+      <button type="button" id="newFact">معلومة تانية</button>
+    </aside>
+  </div>
+</header>
+<div class="disclaimer"><div class="wrap">⚠️ <strong>تنبيه تعليمي:</strong> محتوى المكتبة للثقافة والتبسيط فقط، ولا يغني عن استشارة الطبيب أو التشخيص والعلاج. عند الطوارئ اتصل بالإسعاف فورًا.</div></div>
+
+<main class="wrap">
+  <section class="block" aria-labelledby="shelfH">
+    <div class="sec-head"><h2 id="shelfH">📚 رفّ الكتب</h2><p>ستة كتب تفتح لك عالم الطب من أوله</p></div>
+    <div class="rule"></div>
+    <div class="shelf" id="shelf"></div>
+  </section>
+
+  <section class="block" aria-labelledby="drawerH">
+    <div class="sec-head"><h2 id="drawerH">🗄️ الأدراج</h2><p>افتح درجًا واكتشف ما بداخله</p></div>
+    <div class="rule"></div>
+    <div class="drawers" id="drawers"></div>
+  </section>
+
+  <section class="block" aria-labelledby="specH">
+    <div class="sec-head"><h2 id="specH">🩺 خزانة التخصصات الطبية</h2><p>15 تخصصًا، لكل واحد شرح وأمراض وأجهزة وتجربة تفاعلية</p></div>
+    <div class="rule"></div>
+    <div class="spec-grid" id="specGrid"></div>
+  </section>
+
+  <section class="block" aria-labelledby="progH">
+    <div class="sec-head"><h2 id="progH">⭐ تقدّمك ومفضلتك</h2><p>علّم على البطاقات اللي قرأتها واحفظ اللي يعجبك بالنجمة</p></div>
+    <div class="rule"></div>
+    <div class="panel">
+      <div class="quiz-meta"><span id="progText"></span><span id="favCount"></span></div>
+      <div class="progress-track" role="progressbar" aria-label="تقدم القراءة"><div class="progress-fill" id="progFill"></div></div>
+      <div class="fav-list" id="favList"></div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="quizH">
+    <div class="sec-head"><h2 id="quizH">🏆 الاختبار الطبي</h2><p>أسئلة سريعة من قلب المكتبة، ونجوم على قدّ إجاباتك</p></div>
+    <div class="rule"></div>
+    <div class="panel" id="quizPanel"></div>
+  </section>
+
+  <section class="block" aria-labelledby="flashH" style="padding-bottom:10px">
+    <div class="sec-head"><h2 id="flashH">🃏 بطاقات التعلم</h2><p>اضغط البطاقة لقلبها وحفظ المصطلح</p></div>
+    <div class="rule"></div>
+    <div class="panel flash-wrap" id="flashPanel"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="gold">المكتبة الطبية</div>
+    <p>صفحة تعليمية عربية لتبسيط الطب وتاريخه وتخصصاته. المعلومات هنا عامة ولا تُغني عن الطبيب المختص، والحاسبات والتجارب للتعلم والتقدير التقريبي فقط.</p>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="تفاصيل">
+  <div class="sheet" id="sheet"></div>
+</div>
+
+<script>
+"use strict";
+const SECTIONS = [
+  {
+    id: "fields",
+    kind: "book",
+    title: "أهم مجالات الطب",
+    tagline: "خريطة سريعة لعالم الطب الواسع",
+    intro:
+      "الطب مش مجال واحد، ده مدينة كبيرة فيها أحياء كتير: حيّ بيعالج بالأدوية، وحيّ بيعالج بالجراحة، وحيّ بيحمي المجتمع كله قبل ما يمرض. دي أهم المجالات اللي بتقوم عليها المنظومة الطبية.",
+    cover: "#0e2240",
+    ink: "#f7efdd",
+    accent: "#c9a24b",
+    cards: [
+      { id: "fields-internal", title: "الطب الباطني", meta: "تشخيص وعلاج بالأدوية", body: "يركّز على أمراض الأعضاء الداخلية عند البالغين مثل القلب والجهاز الهضمي والكلى، ويعتمد على الفحص والتحاليل والعلاج الدوائي دون جراحة غالبًا." },
+      { id: "fields-surgery", title: "الجراحة العامة", meta: "علاج بالتدخل الجراحي", body: "تعالج الحالات التي تحتاج إلى عملية، من استئصال الزائدة الدودية إلى جراحات البطن والغدد، وتطورت كثيرًا مع المناظير والروبوتات الجراحية." },
+      { id: "fields-pediatrics", title: "طب الأطفال", meta: "من الولادة حتى المراهقة", body: "يهتم بصحة الأطفال ونموّهم وتطعيماتهم، لأن جسم الطفل وجرعات علاجه تختلف تمامًا عن البالغين." },
+      { id: "fields-obgyn", title: "النساء والتوليد", meta: "الحمل والولادة وصحة المرأة", body: "يتابع الحمل والولادة وصحة الجهاز التناسلي للمرأة، ويجمع بين الطب والجراحة في تخصص واحد." },
+      { id: "fields-emergency", title: "طب الطوارئ", meta: "الدقائق الأولى تنقذ الحياة", body: "يستقبل الحالات الحرجة والإصابات المفاجئة ويقدّم الإسعاف والاستقرار السريع قبل تحويل الحالة للتخصص المناسب." },
+      { id: "fields-radiology", title: "الأشعة والتصوير الطبي", meta: "عيون الطبيب داخل الجسم", body: "يستخدم الأشعة السينية والموجات فوق الصوتية والرنين المغناطيسي والأشعة المقطعية لرؤية ما داخل الجسم دون فتحه." },
+      { id: "fields-public", title: "الصحة العامة والطب الوقائي", meta: "الوقاية قبل العلاج", body: "يدرس انتشار الأمراض في المجتمع ويعمل على التطعيمات والتوعية ومكافحة الأوبئة، ليحمي ملايين الناس دفعة واحدة." },
+      { id: "fields-psychiatry", title: "الطب النفسي", meta: "صحة العقل والمشاعر", body: "يشخّص ويعالج الاضطرابات النفسية مثل الاكتئاب والقلق، ويجمع بين العلاج الدوائي والجلسات النفسية." },
+    ],
+  },
+  {
+    id: "authors",
+    kind: "book",
+    title: "أبرز مؤلفين في الطب",
+    tagline: "كتب غيّرت تاريخ الطب",
+    intro:
+      "قبل المستشفيات الحديثة والأجهزة، كانت الكتب هي اللي بتنقل علم الطب من جيل لجيل. بعض الكتب فضلت تُدرَّس مئات السنين وبقت مراجع للعالم كله.",
+    cover: "#f7efdd",
+    ink: "#0e2240",
+    accent: "#c9a24b",
+    cards: [
+      { id: "authors-ibnsina", title: "ابن سينا — «القانون في الطب»", meta: "القرن الحادي عشر الميلادي", body: "موسوعة طبية ضخمة جمعت علم الطب في عصرها، وظلّت تُدرَّس في جامعات أوروبا نحو ستة قرون، حتى لُقّب صاحبها بأمير الأطباء." },
+      { id: "authors-razi", title: "الرازي — «الحاوي» و«الجدري والحصبة»", meta: "القرن التاسع والعاشر الميلادي", body: "«الحاوي» موسوعة من ملاحظاته السريرية على مرضاه، وكتابه عن الجدري والحصبة أول وصف دقيق يفرّق بين المرضين." },
+      { id: "authors-zahrawi", title: "الزهراوي — «التصريف لمن عجز عن التأليف»", meta: "القرن العاشر الميلادي", body: "موسوعة من ثلاثين جزءًا، آخرها عن الجراحة وآلاتها بالصور، فاعتُبر أبو الجراحة الحديثة وظل مرجعًا في أوروبا قرونًا." },
+      { id: "authors-nafis", title: "ابن النفيس — «شرح تشريح القانون»", meta: "القرن الثالث عشر الميلادي", body: "في هذا الكتاب وصف الدورة الدموية الصغرى بين القلب والرئتين وصفًا صحيحًا، قبل أن يصفها علماء أوروبا بقرون." },
+      { id: "authors-vesalius", title: "أندرياس فيساليوس — «بنية جسم الإنسان»", meta: "1543م", body: "أول أطلس تشريحي دقيق مرسوم من تشريح حقيقي للجثث، صحّح أخطاء استمرت أكثر من ألف سنة وبدأ عصر التشريح الحديث." },
+      { id: "authors-harvey", title: "وليام هارفي — «حركة القلب والدم»", meta: "1628م", body: "أثبت بالتجربة والحساب أن الدم يدور في الجسم دورة كاملة يدفعها القلب، فغيّر فهم الأطباء للجسم كله." },
+    ],
+  },
+  {
+    id: "doctors",
+    kind: "book",
+    title: "أبرز الأطباء في التاريخ",
+    tagline: "أسماء صنعت الطب الحديث",
+    intro:
+      "ورا كل تقدّم طبي فيه إنسان فضولي رفض يصدّق المسلّمات وسأل: ليه؟ دول أطباء وعلماء غيّروا مصير ملايين البشر.",
+    cover: "#123a5f",
+    ink: "#f7efdd",
+    accent: "#1b9aaa",
+    timeline: true,
+    cards: [
+      { id: "doctors-hippocrates", title: "أبقراط", meta: "نحو 460 ق.م — اليونان", body: "يُلقَّب بأبي الطب، لأنه فصل الطب عن الخرافة وربطه بالملاحظة والفحص، وإليه يُنسب «قسم أبقراط» الذي يردده الأطباء حتى اليوم." },
+      { id: "doctors-razi", title: "أبو بكر الرازي", meta: "854 – 925م — بغداد", body: "من أعظم أطباء الحضارة الإسلامية، اشتهر بملاحظته الدقيقة للمرضى وتجربته الأدوية، وفرّق بين الجدري والحصبة لأول مرة." },
+      { id: "doctors-ibnsina", title: "ابن سينا", meta: "980 – 1037م — بخارى وهمدان", body: "فيلسوف وطبيب موسوعي، كتابه «القانون في الطب» ظل مرجع أوروبا الأول في الطب نحو ستة قرون." },
+      { id: "doctors-nafis", title: "ابن النفيس", meta: "1213 – 1288م — دمشق والقاهرة", body: "اكتشف الدورة الدموية الصغرى وصحّح نظرية جالينوس عن حركة الدم، وهو في شرح كتاب ابن سينا." },
+      { id: "doctors-jenner", title: "إدوارد جينر", meta: "1749 – 1823م — إنجلترا", body: "لاحظ أن حلّابات البقر لا يُصبن بالجدري، فصنع أول لقاح في التاريخ عام 1796، وفتح باب القضاء على أخطر أوبئة البشر." },
+      { id: "doctors-pasteur", title: "لويس باستور", meta: "1822 – 1895م — فرنسا", body: "أثبت أن الميكروبات تسبب الأمراض والتخمر، وطوّر لقاح داء الكلب وطريقة «البسترة» لحفظ اللبن والأغذية." },
+      { id: "doctors-fleming", title: "ألكسندر فلمنج", meta: "1881 – 1955م — اسكتلندا", body: "اكتشف البنسلين عام 1928 حين لاحظ أن عفنًا قتل البكتيريا حوله، فبدأ عصر المضادات الحيوية الذي أنقذ مئات الملايين." },
+      { id: "doctors-yacoub", title: "مجدي يعقوب", meta: "1935م — مصر وبريطانيا", body: "جرّاح قلب مصري عالمي، من روّاد زراعة القلب وجراحات قلب الأطفال، وأسس مراكز قلب خيرية تعالج الأطفال مجانًا." },
+    ],
+  },
+  {
+    id: "facts",
+    kind: "book",
+    title: "معلومات مهمة عن الطب",
+    tagline: "حقائق مدهشة عن جسمك",
+    intro:
+      "جسمك أعقد آلة معروفة: مليارات الخلايا بتشتغل في تناغم كل ثانية من غير ما تحس. دي معلومات أساسية ومدهشة عن الطب والجسم.",
+    cover: "#f7efdd",
+    ink: "#0e2240",
+    accent: "#c0392b",
+    cards: [
+      { id: "facts-cells", title: "37 تريليون خلية", meta: "تقدير علمي تقريبي", body: "يتكوّن جسم الإنسان البالغ من نحو 37 تريليون خلية، وكل خلية مصنع صغير ينتج الطاقة ويصلح نفسه." },
+      { id: "facts-heart", title: "قلبك ينبض 100 ألف مرة يوميًا", meta: "نحو 3 مليارات نبضة في العمر", body: "يضخ القلب في اليوم الواحد آلاف اللترات من الدم، ولا يتوقف للراحة طوال حياتك إلا بين النبضة والأخرى." },
+      { id: "facts-bones", title: "206 عظمة عند البالغ", meta: "يولد الطفل بنحو 300 عظمة", body: "تلتحم عظام كثيرة أثناء النمو، فيصل عددها عند البالغ إلى 206 عظمة، وأصغرها عظمة الرِّكاب في الأذن." },
+      { id: "facts-brain", title: "86 مليار خلية عصبية", meta: "في الدماغ وحده", body: "يحتوي الدماغ على نحو 86 مليار خلية عصبية تتواصل بإشارات كهربائية وكيميائية، وهو مركز الذاكرة والتفكير والمشاعر." },
+      { id: "facts-skin", title: "الجلد أكبر أعضاء الجسم", meta: "خط الدفاع الأول", body: "الجلد أكبر عضو في الجسم، يحميك من الميكروبات وينظّم حرارة جسمك ويجدّد خلاياه باستمرار." },
+      { id: "facts-blood", title: "كرات الدم الحمراء تعيش 120 يومًا", meta: "ثم تُستبدل بجديدة", body: "تنتج نخاع العظام ملايين كرات الدم الحمراء كل ثانية لتعويض ما يموت منها، وهي التي تحمل الأكسجين لكل خلايا جسمك." },
+      { id: "facts-water", title: "نحو 60% من جسمك ماء", meta: "تختلف النسبة مع العمر والجسم", body: "الماء أساسي لكل عملية حيوية: نقل الغذاء، وتنظيم الحرارة، والتخلص من الفضلات، لذلك العطش إشارة لا يجب تجاهلها طويلًا." },
+      { id: "facts-temp", title: "حرارة الجسم حول 37 درجة", meta: "تتغير قليلًا خلال اليوم", body: "يحافظ الجسم على حرارته قرب 37 درجة مئوية، وارتفاعها (الحمى) غالبًا علامة على أن جهاز المناعة يقاوم عدوى." },
+    ],
+  },
+  {
+    id: "achievements",
+    kind: "book",
+    title: "أشهر الإنجازات الطبية",
+    tagline: "محطات غيّرت مصير البشرية",
+    intro:
+      "من أول لقاح إلى خريطة الجينوم، دي محطات لو شلنا واحدة منها كان عمر الإنسان وصحته اختلفوا تمامًا. امشِ على الخط الزمني من الماضي للحاضر.",
+    cover: "#0e2240",
+    ink: "#f7efdd",
+    accent: "#c9a24b",
+    timeline: true,
+    cards: [
+      { id: "ach-vaccine", title: "أول لقاح ضد الجدري", meta: "1796م — إدوارد جينر", body: "بدأ عصر اللقاحات، وبعد نحو قرنين أعلنت منظمة الصحة العالمية القضاء على الجدري نهائيًا عام 1980، أول مرض يُستأصل من العالم." },
+      { id: "ach-anesthesia", title: "التخدير العام", meta: "1846م — بوسطن", body: "أُجريت أول عملية جراحية علنية تحت التخدير بالإيثر، فانتهى عصر الجراحة المؤلمة وأصبحت العمليات الكبرى ممكنة." },
+      { id: "ach-antiseptic", title: "التعقيم في الجراحة", meta: "1867م — جوزيف ليستر", body: "استخدم ليستر مواد مطهّرة لغسل الأيدي والأدوات والجروح، فانخفضت وفيات العمليات بشكل حاد وبدأت الجراحة الآمنة." },
+      { id: "ach-xray", title: "الأشعة السينية", meta: "1895م — فيلهلم رونتجن", body: "اكتشف رونتجن أشعة ترى العظام داخل الجسم، فأصبح تشخيص الكسور والأمراض الداخلية ممكنًا دون جراحة، ونال أول نوبل في الفيزياء." },
+      { id: "ach-insulin", title: "الإنسولين لعلاج السكري", meta: "1921م — بانتينج وبست", body: "قبل الإنسولين كان السكري من النوع الأول حكمًا بالموت خلال سنوات، وبعده أصبح مرضًا يمكن التعايش معه لعقود." },
+      { id: "ach-penicillin", title: "البنسلين والمضادات الحيوية", meta: "1928م اكتشافًا — وانتشر في الأربعينيات", body: "حوّل البنسلين الالتهابات القاتلة كالالتهاب الرئوي وتسمم الدم إلى أمراض قابلة للعلاج، ورفع متوسط عمر الإنسان عالميًا." },
+      { id: "ach-dna", title: "بنية الحمض النووي DNA", meta: "1953م — واتسون وكريك وفرانكلين", body: "فكّ العلماء شكل الحلزون المزدوج للحمض النووي، فبدأ عصر علم الوراثة الحديث وفهم الأمراض الوراثية." },
+      { id: "ach-heart", title: "أول زراعة قلب", meta: "1967م — كريستيان بارنارد", body: "نُقل قلب من متبرع متوفى إلى مريض في جنوب أفريقيا، ففتح باب زراعة الأعضاء الذي ينقذ آلاف الأرواح كل عام." },
+      { id: "ach-genome", title: "مشروع الجينوم البشري", meta: "اكتمل عام 2003م", body: "قرأ العلماء الشفرة الوراثية الكاملة للإنسان، فأصبح بالإمكان فهم الاستعداد الوراثي للأمراض وتفصيل العلاج لكل مريض." },
+      { id: "ach-mrna", title: "لقاحات mRNA", meta: "2020م — ضد كوفيد-19", body: "استُخدمت تقنية الحمض النووي الرسول لصنع لقاحات بسرعة قياسية أثناء الجائحة، وتُطوَّر اليوم ضد أمراض أخرى منها بعض السرطانات." },
+    ],
+  },
+  {
+    id: "degrees",
+    kind: "book",
+    title: "درجات الطب",
+    tagline: "رحلة الطبيب من الكلية إلى الاستشاري",
+    intro:
+      "الطبيب ما بيبقاش طبيب في يوم وليلة؛ دي رحلة طويلة من الدرجات والتدريب. التفاصيل تختلف من دولة لأخرى، لكن السلم العام واحد تقريبًا.",
+    cover: "#f7efdd",
+    ink: "#0e2240",
+    accent: "#1b9aaa",
+    cards: [
+      { id: "degrees-bachelor", title: "بكالوريوس الطب والجراحة", meta: "الدرجة الجامعية الأولى", body: "يدرس الطالب عادة من خمس إلى سبع سنوات حسب الدولة: علوم أساسية كالتشريح والفسيولوجي، ثم تدريب إكلينيكي في المستشفيات، تليها سنة امتياز للتدريب العملي." },
+      { id: "degrees-diploma", title: "الدبلوم التخصصي", meta: "دراسات عليا قصيرة", body: "برنامج متخصص أقصر من الماجستير يركّز على مهارة أو فرع محدد، ويناسب من يريد تعميق خبرته العملية بسرعة." },
+      { id: "degrees-master", title: "الماجستير", meta: "تخصص وبحث علمي", body: "دراسة أعمق في تخصص معين مع رسالة بحثية، وهي خطوة شائعة نحو التخصص والعمل الأكاديمي في الجامعات." },
+      { id: "degrees-phd", title: "الدكتوراه", meta: "أعلى درجة أكاديمية", body: "بحث أصيل يضيف معرفة جديدة للعلم، ويؤهل صاحبه للتدريس الجامعي وقيادة الأبحاث، ولقب «أستاذ» يأتي بعد سنوات من الترقية." },
+      { id: "degrees-fellowship", title: "الزمالة والبورد", meta: "التدريب التخصصي الإكلينيكي", body: "برامج تدريب عملي مكثف لسنوات داخل المستشفيات في تخصص دقيق كالقلب أو المخ والأعصاب، وينتهي بامتحان بورد، وهو الطريق المعتاد للقب «استشاري»." },
+      { id: "degrees-titles", title: "من طبيب امتياز إلى استشاري", meta: "السلم المهني", body: "يبدأ الطبيب طبيبَ امتياز، ثم مقيمًا يتدرب في تخصصه، ثم أخصائيًا، ثم استشاريًا بعد خبرة وشهادات عليا، ولكل درجة مسؤوليات وصلاحيات أكبر." },
+    ],
+  },
+  {
+    id: "future",
+    kind: "drawer",
+    title: "مستقبل الطب",
+    tagline: "إلى أين يتجه الطب؟",
+    intro:
+      "الطب بيتغير بسرعة مذهلة: ذكاء اصطناعي يقرأ الأشعة، وعلاج يُفصَّل على جيناتك، وساعة في إيدك تراقب قلبك. دي ملامح المستقبل القريب.",
+    cover: "#123a5f",
+    ink: "#f7efdd",
+    accent: "#1b9aaa",
+    cards: [
+      { id: "future-ai", title: "الذكاء الاصطناعي الطبي", meta: "مساعد لا ينام", body: "خوارزميات تساعد في قراءة الأشعة واكتشاف الأمراض مبكرًا وتحليل ملايين الحالات، لتدعم قرار الطبيب لا لتحل محله." },
+      { id: "future-personal", title: "الطب الشخصي والجينوم", meta: "علاج مفصَّل على مقاسك", body: "بتحليل الحمض النووي يمكن توقّع الاستعداد لأمراض معينة واختيار الدواء الأنسب لجسم كل مريض بدل علاج واحد للجميع." },
+      { id: "future-gene", title: "العلاج الجيني وتحرير الجينات", meta: "إصلاح الخطأ من جذره", body: "تقنيات مثل كريسبر تتيح تصحيح طفرات وراثية مسببة للأمراض، وقد بدأت علاجات معتمدة لبعض أمراض الدم الوراثية." },
+      { id: "future-robots", title: "الروبوتات الجراحية", meta: "دقة تفوق اليد البشرية", body: "أذرع روبوتية يتحكم فيها الجراح تجري عمليات بشقوق صغيرة جدًا واهتزاز معدوم، فيتعافى المريض أسرع وبألم أقل." },
+      { id: "future-telemed", title: "الطب عن بُعد والأجهزة القابلة للارتداء", meta: "الطبيب في جيبك", body: "استشارات بالفيديو وساعات تراقب النبض والأكسجين والنوم، تنبّه مبكرًا لأي خلل قبل أن يتحول لمشكلة كبيرة." },
+      { id: "future-print", title: "طباعة الأعضاء والأنسجة", meta: "طابعات ثلاثية الأبعاد حيوية", body: "يعمل العلماء على طباعة أنسجة وأعضاء بسيطة من خلايا المريض نفسه، أملًا في إنهاء قوائم انتظار زراعة الأعضاء يومًا ما." },
+    ],
+  },
+  {
+    id: "specialties",
+    kind: "drawer",
+    title: "تخصصات الطب",
+    tagline: "كل عضو له طبيبه",
+    intro:
+      "بعد التخرج يختار الطبيب تخصصًا يغوص فيه سنوات. دي أشهر التخصصات اللي هتقابل أسماءها على أبواب العيادات والمستشفيات.",
+    cover: "#0e2240",
+    ink: "#f7efdd",
+    accent: "#c9a24b",
+    cards: [
+      { id: "spec-cardio", title: "طب القلب", meta: "القلب والأوعية الدموية", body: "يشخّص ويعالج أمراض القلب والشرايين وضغط الدم، ويستخدم رسم القلب والقسطرة والموجات الصوتية على القلب." },
+      { id: "spec-neuro", title: "المخ والأعصاب", meta: "الدماغ والحبل الشوكي والأعصاب", body: "يعالج الصرع والجلطات والصداع النصفي وأمراض الذاكرة والحركة، ويعتمد على الرنين ورسم المخ والأعصاب." },
+      { id: "spec-ortho", title: "جراحة العظام", meta: "العظام والمفاصل والعضلات", body: "يعالج الكسور وإصابات الملاعب وخشونة المفاصل، من الجبائر إلى استبدال المفاصل الصناعية." },
+      { id: "spec-derm", title: "الجلدية", meta: "الجلد والشعر والأظافر", body: "يشخّص أمراض الجلد والحساسية وتساقط الشعر، ويجمع بين الطب والجانب التجميلي في بعض فروعه." },
+      { id: "spec-eye", title: "طب وجراحة العيون", meta: "البصر والعدسات والشبكية", body: "يعالج ضعف الإبصار والمياه البيضاء والزرقاء، وعمليات الليزك لتصحيح النظر من أشهر إجراءاته." },
+      { id: "spec-ent", title: "الأنف والأذن والحنجرة", meta: "السمع والتنفس والصوت", body: "يعالج التهابات الأذن والجيوب الأنفية واللوزتين ومشاكل السمع والتوازن والصوت." },
+      { id: "spec-endo", title: "الغدد الصماء والسكري", meta: "الهرمونات والتمثيل الغذائي", body: "يهتم بالسكري والغدة الدرقية وهرمونات الجسم التي تنظم النمو والطاقة والوزن." },
+      { id: "spec-oncology", title: "الأورام", meta: "تشخيص وعلاج السرطان", body: "يخطط لعلاج الأورام بالجراحة والعلاج الكيميائي والإشعاعي والمناعي، ضمن فريق متعدد التخصصات." },
+      { id: "spec-anesthesia", title: "التخدير والرعاية المركزة", meta: "حارس المريض أثناء العملية", body: "يخدّر المريض ويراقب نبضه وتنفسه أثناء الجراحة، ويدير الحالات الحرجة في العناية المركزة." },
+      { id: "spec-pathology", title: "الباثولوجي (علم الأمراض)", meta: "التشخيص تحت المجهر", body: "يفحص عينات الأنسجة والخلايا بالمجهر ليؤكد التشخيص، وقراره يوجّه خطة علاج المريض كلها." },
+    ],
+  },
+  {
+    id: "innovation",
+    kind: "drawer",
+    title: "الابتكار في الطب",
+    tagline: "أفكار غيّرت شكل العلاج",
+    intro:
+      "الابتكار الطبي مش بس أجهزة غالية؛ أحيانًا فكرة بسيطة زي غسل الإيدين تنقذ أرواحًا أكثر من أي جهاز. دي ابتكارات صنعت فرقًا حقيقيًا.",
+    cover: "#123a5f",
+    ink: "#f7efdd",
+    accent: "#c0392b",
+    cards: [
+      { id: "innov-handwash", title: "غسل اليدين والتعقيم", meta: "أبسط ابتكار وأعظم أثر", body: "في القرن التاسع عشر أثبت سيميلفيس أن غسل الأطباء أيديهم يقلل وفيات الولادة بشدة، فأصبحت نظافة اليدين قاعدة ذهبية في كل مستشفى." },
+      { id: "innov-vaccines", title: "اللقاحات", meta: "تدريب جهاز المناعة", body: "اللقاح يعرّف الجسم على الميكروب بصورة آمنة فيبني دفاعه مسبقًا، وبفضله اختفى الجدري وتراجع شلل الأطفال والحصبة عالميًا." },
+      { id: "innov-imaging", title: "التصوير الطبي المتقدم", meta: "رنين ومقطعية وموجات فوق صوتية", body: "من الأشعة السينية إلى الرنين المغناطيسي، أصبح الطبيب يرى الأعضاء والدماغ والأورام بدقة دون أي جرح." },
+      { id: "innov-scope", title: "المناظير والجراحة محدودة التدخل", meta: "عمليات من ثقوب صغيرة", body: "كاميرات وأدوات دقيقة تدخل من شقوق صغيرة، فتقل الآلام وفترة النقاهة مقارنة بالجراحة المفتوحة التقليدية." },
+      { id: "innov-prosthetics", title: "الأطراف الصناعية الذكية", meta: "تتحرك بإشارات العضلات", body: "أطراف صناعية حديثة تلتقط إشارات عضلات الجسم وتتحرك بأصابع شبه طبيعية، وتعيد لصاحبها قدرة كبيرة على الحياة اليومية." },
+      { id: "innov-records", title: "السجلات الصحية الإلكترونية", meta: "ملفك الطبي في مكان واحد", body: "حفظ تاريخ المريض وتحاليله وأدويته رقميًا يقلل الأخطاء ويسرّع التشخيص، خاصة في الطوارئ وبين المستشفيات المختلفة." },
+    ],
+  },
+];
+
+
+const QUIZ = [
+  {
+    id: "q1",
+    question: "مين الطبيب اللي وصف الدورة الدموية الصغرى بين القلب والرئتين؟",
+    options: ["ابن سينا", "ابن النفيس", "الرازي", "أبقراط"],
+    answer: 1,
+    explanation: "ابن النفيس وصفها في القرن الثالث عشر في كتابه «شرح تشريح القانون».",
+  },
+  {
+    id: "q2",
+    question: "أول لقاح في التاريخ كان ضد أي مرض؟",
+    options: ["شلل الأطفال", "الحصبة", "الجدري", "الإنفلونزا"],
+    answer: 2,
+    explanation: "إدوارد جينر صنع أول لقاح ضد الجدري عام 1796، وقُضي على المرض عالميًا عام 1980.",
+  },
+  {
+    id: "q3",
+    question: "كم عدد عظام جسم الإنسان البالغ تقريبًا؟",
+    options: ["106", "206", "306", "406"],
+    answer: 1,
+    explanation: "206 عظمة عند البالغ، بعد أن تلتحم عظام كثيرة أثناء النمو.",
+  },
+  {
+    id: "q4",
+    question: "مين اكتشف البنسلين؟",
+    options: ["لويس باستور", "إدوارد جينر", "ألكسندر فلمنج", "وليام هارفي"],
+    answer: 2,
+    explanation: "فلمنج لاحظ عام 1928 أن عفن البنسيليوم يقتل البكتيريا حوله.",
+  },
+  {
+    id: "q5",
+    question: "أي عضو هو الأكبر في جسم الإنسان؟",
+    options: ["الكبد", "القلب", "الجلد", "الرئتان"],
+    answer: 2,
+    explanation: "الجلد أكبر أعضاء الجسم وهو خط الدفاع الأول ضد الميكروبات.",
+  },
+  {
+    id: "q6",
+    question: "كتاب «القانون في الطب» من تأليف مين؟",
+    options: ["الزهراوي", "ابن سينا", "جالينوس", "ابن الهيثم"],
+    answer: 1,
+    explanation: "ابن سينا، وظل كتابه يُدرَّس في أوروبا نحو ستة قرون.",
+  },
+  {
+    id: "q7",
+    question: "الأشعة السينية اكتُشفت سنة كام؟",
+    options: ["1796", "1846", "1895", "1953"],
+    answer: 2,
+    explanation: "اكتشفها فيلهلم رونتجن عام 1895 ونال عنها أول جائزة نوبل في الفيزياء.",
+  },
+];
+
+const DAILY_FACTS = [
+  "قلبك ينبض نحو 100 ألف مرة في اليوم، ويضخ آلاف اللترات من الدم دون أن يتوقف.",
+  "كتاب ابن سينا «القانون في الطب» ظل يُدرَّس في جامعات أوروبا نحو ستة قرون.",
+  "الجلد هو أكبر أعضاء جسمك، ويجدّد خلاياه باستمرار كل بضعة أسابيع.",
+  "أول لقاح في التاريخ صنعه إدوارد جينر ضد الجدري عام 1796.",
+  "دماغك يحتوي على نحو 86 مليار خلية عصبية تتواصل بإشارات كهربائية وكيميائية.",
+  "ابن النفيس وصف الدورة الدموية الصغرى قبل علماء أوروبا بقرون.",
+  "كرات الدم الحمراء تعيش نحو 120 يومًا ثم يستبدلها نخاع العظام بأخرى جديدة.",
+  "اكتشف رونتجن الأشعة السينية عام 1895، فأصبح رؤية العظام دون جراحة ممكنة.",
+  "يولد الطفل بنحو 300 عظمة تلتحم مع النمو لتصبح 206 عند البالغ.",
+  "البنسلين اكتُشف بالصدفة حين لاحظ فلمنج عفنًا يقتل البكتيريا حوله.",
+  "الرازي كان أول من فرّق بدقة بين مرضي الجدري والحصبة.",
+  "نحو 60% من جسم الإنسان ماء، وهو أساسي لكل عملية حيوية.",
+  "أول عملية زراعة قلب في التاريخ أُجريت عام 1967 في جنوب أفريقيا.",
+  "مشروع الجينوم البشري اكتمل عام 2003 وقرأ الشفرة الوراثية الكاملة للإنسان.",
+];
+
+const EXTRA_SECTIONS = [
+  {
+    id: "history",
+    kind: "drawer",
+    title: "تاريخ الطب",
+    tagline: "من برديات الفراعنة إلى الجينوم",
+    intro:
+      "الطب رحلة عمرها آلاف السنين: من وصفات الفراعنة على البردي، إلى مدارس اليونان وبغداد، إلى المختبرات الحديثة. امشِ على الخط الزمني وشوف العلم بيتراكم إزاي.",
+    cover: "#123a5f",
+    ink: "#f7efdd",
+    accent: "#c9a24b",
+    timeline: true,
+    cards: [
+      { id: "hist-egypt", title: "الطب عند الفراعنة", meta: "نحو 3000 ق.م", body: "برديات مثل إدوين سميث وصفت الجروح والكسور وعلاجها بمنهج علمي مدهش، وكان للأطباء تخصصات حتى في العيون والأسنان." },
+      { id: "hist-greece", title: "أبقراط والمدرسة اليونانية", meta: "نحو 460 ق.م", body: "فصل الطب عن الخرافة وربطه بالملاحظة والفحص، ووضع أخلاقيات المهنة التي ما زالت حية في قسم الأطباء." },
+      { id: "hist-islamic", title: "العصر الذهبي الإسلامي", meta: "القرون 8 – 13م", body: "بيمارستانات (مستشفيات) منظمة في بغداد والقاهرة وقرطبة، وترجمة وتأليف موسوعي قاده الرازي وابن سينا والزهراوي." },
+      { id: "hist-renaissance", title: "التشريح الحديث", meta: "1543م", body: "فيساليوس نشر أول أطلس تشريحي من تشريح حقيقي، فبدأ الطب يرى الجسم كما هو لا كما تخيله القدماء." },
+      { id: "hist-germ", title: "نظرية الجراثيم", meta: "القرن التاسع عشر", body: "باستور وكوخ أثبتا أن الميكروبات تسبب الأمراض، فتغيرت الجراحة والتعقيم والصحة العامة من جذورها." },
+      { id: "hist-modern", title: "عصر الجينوم والذكاء الاصطناعي", meta: "القرن الحادي والعشرون", body: "قراءة الشفرة الوراثية وعلاجات موجهة وذكاء اصطناعي يساعد في التشخيص، والطب يقترب من أن يكون شخصيًا لكل مريض." },
+    ],
+  },
+  {
+    id: "muslim-doctors",
+    kind: "drawer",
+    title: "الأطباء المسلمون",
+    tagline: "أعلام أضاءوا الطب قرونًا",
+    intro:
+      "حين كانت أوروبا تترجم كتبهم وتدرّسها في جامعاتها، كان أطباء الحضارة الإسلامية يبنون المستشفيات ويجرّبون الأدوية ويرسمون آلات الجراحة. دول أبرزهم.",
+    cover: "#0e2240",
+    ink: "#f7efdd",
+    accent: "#1b9aaa",
+    timeline: true,
+    cards: [
+      { id: "mus-razi", title: "أبو بكر الرازي", meta: "854 – 925م", body: "أدار مستشفى بغداد، وفرّق بين الجدري والحصبة، وكان يجرّب الأدوية ويراقب مرضاه ويدوّن ملاحظاته في «الحاوي»." },
+      { id: "mus-zahrawi", title: "أبو القاسم الزهراوي", meta: "936 – 1013م — الأندلس", body: "أبو الجراحة الحديثة، رسم أكثر من مئتي آلة جراحية في موسوعته «التصريف» وابتكر خيوط الجراحة من أمعاء الحيوان." },
+      { id: "mus-ibnsina", title: "ابن سينا", meta: "980 – 1037م", body: "«القانون في الطب» ظل مرجع أوروبا نحو ستة قرون، ووصف أمراضًا وعلاجات ما زال بعضها معتمدًا في جوهره حتى اليوم." },
+      { id: "mus-haytham", title: "ابن الهيثم", meta: "965 – 1040م — القاهرة", body: "مؤسس علم البصريات، شرح كيف ترى العين بتشريحها ودراسة الضوء، فمهّد لطب العيون والنظارات." },
+      { id: "mus-nafis", title: "ابن النفيس", meta: "1213 – 1288م", body: "اكتشف الدورة الدموية الصغرى وصحّح جالينوس، وكان أيضًا فقيهًا ولغويًا موسوعيًا." },
+      { id: "mus-baytar", title: "ابن البيطار", meta: "1197 – 1248م — الأندلس ومصر", body: "أعظم علماء النبات والصيدلة في عصره، جمع في «الجامع لمفردات الأدوية» نحو 1400 دواء من النبات والحيوان والمعدن." },
+    ],
+  },
+  {
+    id: "world-doctors",
+    kind: "drawer",
+    title: "أطباء العالم",
+    tagline: "من كل القارات والعصور",
+    intro:
+      "الطب ميراث البشرية كلها. دول أطباء وعلماء من بلاد وعصور مختلفة، كل واحد فيهم نقل الطب خطوة عملاقة لقدام.",
+    cover: "#123a5f",
+    ink: "#f7efdd",
+    accent: "#c0392b",
+    timeline: true,
+    cards: [
+      { id: "world-hippocrates", title: "أبقراط — اليونان", meta: "نحو 460 ق.م", body: "أبو الطب، جعل الملاحظة والفحص أساس التشخيص ووضع أخلاقيات المهنة." },
+      { id: "world-jenner", title: "إدوارد جينر — إنجلترا", meta: "1749 – 1823م", body: "صانع أول لقاح في التاريخ ضد الجدري، المرض الذي كان يقتل الملايين." },
+      { id: "world-blackwell", title: "إليزابيث بلاكويل — أمريكا", meta: "1821 – 1910م", body: "أول امرأة تحصل على درجة الطب في أمريكا عام 1849 رغم رفض جامعات كثيرة لها، وفتحت الباب لنساء الطب بعدها." },
+      { id: "world-pasteur", title: "لويس باستور — فرنسا", meta: "1822 – 1895م", body: "أثبت نظرية الجراثيم وصنع لقاح داء الكلب وطريقة البسترة لحفظ الأغذية." },
+      { id: "world-fleming", title: "ألكسندر فلمنج — اسكتلندا", meta: "1881 – 1955م", body: "اكتشف البنسلين فبدأ عصر المضادات الحيوية الذي ضاعف فرص النجاة من العدوى." },
+      { id: "world-barnard", title: "كريستيان بارنارد — جنوب أفريقيا", meta: "1922 – 2001م", body: "أجرى أول عملية زراعة قلب ناجحة في التاريخ عام 1967." },
+      { id: "world-yacoub", title: "مجدي يعقوب — مصر", meta: "1935م", body: "جرّاح قلب عالمي من روّاد زراعة القلب وجراحات قلب الأطفال، ومراكزه الخيرية تعالج الأطفال مجانًا." },
+    ],
+  },
+];
+const WHO_FACT_SHEETS = "https://www.who.int/ar/news-room/fact-sheets";
+
+const SPECIALTIES = [
+  {
+    id: "spec-heart", title: "القلب", tagline: "المضخة التي لا تنام", color: "#c0392b",
+    about: "طب القلب يهتم بعضلة القلب وشرايينه وصماماته ونبضه. القلب يضخ الدم لكل الجسم، وأي خلل في شرايينه أو كهربائه ينعكس على الجسم كله، لذلك الوقاية والكشف المبكر فيه منقذان للحياة.",
+    conditions: [
+      { name: "مرض الشريان التاجي", desc: "تضيّق شرايين القلب بسبب ترسبات دهنية، وهو السبب الأشهر للذبحة والنوبات القلبية." },
+      { name: "اضطراب ضربات القلب", desc: "نبض سريع أو بطيء أو غير منتظم بسبب خلل في كهرباء القلب." },
+      { name: "قصور القلب", desc: "ضعف قدرة القلب على ضخ الدم الكافي لاحتياجات الجسم." },
+      { name: "أمراض الصمامات", desc: "ضيق أو ارتجاع في صمامات القلب يعيق تدفق الدم الطبيعي." },
+    ],
+    devices: ["رسم القلب الكهربائي ECG", "الموجات الصوتية على القلب (إيكو)", "القسطرة القلبية", "جهاز هولتر لمراقبة النبض 24 ساعة", "اختبار المجهود"],
+    book: "براونوالد لطب القلب (Braunwald's Heart Disease)", journal: "مجلة Circulation التابعة لجمعية القلب الأمريكية",
+    widget: "heart-rate", widgetTitle: "حاسبة نبض القلب المستهدف أثناء الرياضة",
+  },
+  {
+    id: "spec-lungs", title: "الرئة والجهاز التنفسي", tagline: "بوابة الأكسجين", color: "#1b9aaa",
+    about: "طب الصدر يعالج الرئتين والشعب الهوائية. في كل نَفَس يدخل الأكسجين للدم ويخرج ثاني أكسيد الكربون، والتدخين والتلوث من أكبر أعداء هذا الجهاز.",
+    conditions: [
+      { name: "الربو", desc: "التهاب وضيق متكرر في الشعب الهوائية يسبب صفيرًا وضيق نفس." },
+      { name: "الانسداد الرئوي المزمن", desc: "تلف تدريجي في الرئة غالبًا بسبب التدخين الطويل." },
+      { name: "الالتهاب الرئوي", desc: "عدوى تصيب الحويصلات الهوائية وتملؤها بالسوائل." },
+      { name: "السل (الدرن)", desc: "عدوى بكتيرية تصيب الرئة غالبًا وتُعالج بأدوية لعدة أشهر." },
+    ],
+    devices: ["قياس وظائف التنفس (سبيروميتر)", "قياس تشبع الأكسجين بالنبض", "الأشعة المقطعية على الصدر", "منظار الشعب الهوائية"],
+    book: "مبادئ الطب الباطني – هاريسون (فصول الجهاز التنفسي)", journal: "مجلة The Lancet Respiratory Medicine",
+    widget: "breath-counter", widgetTitle: "عدّاد معدل التنفس في الدقيقة",
+  },
+  {
+    id: "spec-brain", title: "المخ والأعصاب", tagline: "مركز القيادة", color: "#7d4fa6",
+    about: "طب المخ والأعصاب يعالج الدماغ والحبل الشوكي والأعصاب الطرفية: الذاكرة والحركة والإحساس والكلام. الدماغ أعقد عضو معروف، وسرعة التدخل في جلطاته تنقذ خلاياه.",
+    conditions: [
+      { name: "السكتة الدماغية", desc: "انقطاع الدم عن جزء من الدماغ، وكل دقيقة تأخير تكلّف خلايا عصبية." },
+      { name: "الصرع", desc: "نشاط كهربائي زائد متكرر في الدماغ يسبب نوبات." },
+      { name: "الصداع النصفي", desc: "صداع نابض شديد قد يصاحبه غثيان وحساسية للضوء." },
+      { name: "ألزهايمر", desc: "تدهور تدريجي في الذاكرة والتفكير مع تقدم العمر غالبًا." },
+    ],
+    devices: ["الرنين المغناطيسي للدماغ", "رسم المخ الكهربائي EEG", "الأشعة المقطعية", "رسم الأعصاب والعضلات"],
+    book: "آدمز لطب الأعصاب (Adams and Victor's Neurology)", journal: "مجلة The Lancet Neurology",
+    widget: "reaction", widgetTitle: "اختبار سرعة رد الفعل",
+  },
+  {
+    id: "spec-kidney", title: "الكلى", tagline: "فلتر الجسم الصامت", color: "#2e7d6b",
+    about: "الكليتان تنقّيان الدم من الفضلات وتنظّمان الماء والأملاح وضغط الدم. أمراض الكلى غالبًا صامتة في بدايتها، لذلك تحاليل الدم والبول الدورية مهمة خاصة لمرضى السكري والضغط.",
+    conditions: [
+      { name: "القصور الكلوي المزمن", desc: "تراجع تدريجي في عمل الكلى على مدى سنوات." },
+      { name: "حصوات الكلى", desc: "ترسبات صلبة من الأملاح تسبب ألمًا شديدًا عند تحركها." },
+      { name: "التهاب المسالك البولية", desc: "عدوى بكتيرية شائعة تسبب حرقانًا وكثرة تبول." },
+      { name: "المتلازمة الكلوية", desc: "تسرب البروتين في البول مع تورم في الجسم." },
+    ],
+    devices: ["تحليل وظائف الكلى (كرياتينين)", "تحليل البول", "الموجات الصوتية على الكلى", "أجهزة الغسيل الكلوي"],
+    book: "برينر وركتور لطب الكلى (Brenner and Rector's The Kidney)", journal: "مجلة Kidney International",
+    widget: "water", widgetTitle: "حاسبة احتياج الماء اليومي التقريبي",
+  },
+  {
+    id: "spec-diabetes", title: "السكري والغدد", tagline: "توازن السكر والهرمونات", color: "#d48806",
+    about: "طب الغدد الصماء يهتم بالهرمونات، وأشهرها الإنسولين المنظّم لسكر الدم. السكري مرض مزمن يمكن التعايش معه بصحة جيدة بالمتابعة والغذاء والحركة والدواء عند الحاجة.",
+    conditions: [
+      { name: "السكري من النوع الثاني", desc: "مقاومة الجسم للإنسولين، ويرتبط غالبًا بالوزن ونمط الحياة." },
+      { name: "السكري من النوع الأول", desc: "هجوم مناعي يدمر خلايا إنتاج الإنسولين، ويُعالج بالإنسولين." },
+      { name: "اضطرابات الغدة الدرقية", desc: "نشاط زائد أو خمول يغيّر طاقة الجسم ووزنه ونبضه." },
+      { name: "متلازمة تكيس المبايض", desc: "اضطراب هرموني شائع يؤثر في الدورة والخصوبة والوزن." },
+    ],
+    devices: ["جهاز قياس سكر الدم المنزلي", "تحليل السكر التراكمي HbA1c", "حساس قياس السكر المستمر", "مضخة الإنسولين"],
+    book: "ويليامز لطب الغدد الصماء (Williams Textbook of Endocrinology)", journal: "مجلة Diabetes Care",
+    widget: "glucose", widgetTitle: "محوّل وحدات سكر الدم",
+  },
+  {
+    id: "spec-pressure", title: "ضغط الدم", tagline: "القاتل الصامت", color: "#b03a5b",
+    about: "ارتفاع ضغط الدم غالبًا بلا أعراض، لكنه مع الوقت يجهد القلب والدماغ والكلى والعينين. قياسه دوريًا وتقليل الملح والحركة اليومية خطوات بسيطة بأثر كبير.",
+    conditions: [
+      { name: "ارتفاع ضغط الدم الأساسي", desc: "الأشيع، ويتطور تدريجيًا مع العمر والوزن والملح والتوتر." },
+      { name: "انخفاض ضغط الدم", desc: "قد يسبب دوخة وإغماء خاصة عند الوقوف المفاجئ." },
+      { name: "ارتفاع الضغط الثانوي", desc: "ناتج عن سبب آخر كأمراض الكلى أو الغدد." },
+      { name: "أزمة ارتفاع الضغط", desc: "ارتفاع شديد مفاجئ يحتاج تقييمًا طبيًا عاجلًا." },
+    ],
+    devices: ["جهاز قياس الضغط المنزلي", "قياس الضغط على مدار 24 ساعة", "رسم القلب", "تحاليل الكلى والدهون"],
+    book: "إرشادات جمعية القلب الأمريكية لارتفاع ضغط الدم", journal: "مجلة Hypertension",
+    widget: "blood-pressure", widgetTitle: "مصنّف قراءة ضغط الدم (تعليمي)",
+  },
+  {
+    id: "spec-bones", title: "العظام والمفاصل", tagline: "هيكل الحركة", color: "#8a623d",
+    about: "جراحة العظام تعالج الكسور والمفاصل والعضلات والأربطة. العظام نسيج حي يتجدد، والكالسيوم وفيتامين د والحركة اليومية تحافظ على قوته طوال العمر.",
+    conditions: [
+      { name: "الكسور", desc: "انكسار العظم بسبب إصابة، ويُعالج بالتثبيت أو الجراحة." },
+      { name: "خشونة المفاصل", desc: "تآكل غضروف المفصل مع العمر والوزن الزائد." },
+      { name: "هشاشة العظام", desc: "ضعف كثافة العظم فيصبح سهل الكسر، خاصة بعد انقطاع الطمث." },
+      { name: "إصابات الملاعب", desc: "تمزق الأربطة والغضاريف كالرباط الصليبي في الركبة." },
+    ],
+    devices: ["الأشعة السينية", "الرنين المغناطيسي للمفاصل", "قياس كثافة العظام DEXA", "منظار المفاصل"],
+    book: "كامبل لجراحة العظام (Campbell's Operative Orthopaedics)", journal: "مجلة The Bone & Joint Journal",
+    widget: "balance", widgetTitle: "تحدي التوازن على قدم واحدة",
+  },
+  {
+    id: "spec-eyes", title: "العيون", tagline: "نافذة النور", color: "#2471a3",
+    about: "طب العيون يحافظ على البصر من القرنية إلى الشبكية والعصب البصري. فحص العين الدوري يكشف مبكرًا أمراضًا صامتة كالمياه الزرقاء ومضاعفات السكري على الشبكية.",
+    conditions: [
+      { name: "قصر وطول النظر", desc: "عيوب انكسارية تُصحح بالنظارات أو العدسات أو الليزك." },
+      { name: "المياه البيضاء", desc: "عتامة عدسة العين مع التقدم في العمر، وتُعالج جراحيًا." },
+      { name: "المياه الزرقاء (الجلوكوما)", desc: "تلف صامت في العصب البصري قد يسرق البصر دون ألم." },
+      { name: "اعتلال الشبكية السكري", desc: "تلف أوعية الشبكية بسبب السكري، والكشف المبكر يحمي البصر." },
+    ],
+    devices: ["لوحة قياس حدة الإبصار", "قياس ضغط العين", "تصوير الشبكية المقطعي OCT", "المصباح الشقي"],
+    book: "كانسكي لطب العيون الإكلينيكي (Kanski's Clinical Ophthalmology)", journal: "مجلة Ophthalmology",
+    widget: "eye-chart", widgetTitle: "لوحة فحص نظر تفاعلية",
+  },
+  {
+    id: "spec-blood", title: "الدم", tagline: "نهر الحياة", color: "#922b21",
+    about: "طب الدم يدرس خلايا الدم ونخاع العظام والمناعة والتجلط. الدم ينقل الأكسجين والغذاء ويدافع عن الجسم، والتبرع به ينقذ حياة إنسان كل بضع ثوانٍ في مكان ما.",
+    conditions: [
+      { name: "فقر الدم (الأنيميا)", desc: "نقص كرات الدم الحمراء أو الهيموجلوبين، وأشهر أسبابه نقص الحديد." },
+      { name: "اللوكيميا", desc: "سرطان خلايا الدم يبدأ في نخاع العظام." },
+      { name: "الهيموفيليا", desc: "اضطراب وراثي في تجلط الدم يسبب نزيفًا طويلًا." },
+      { name: "الثلاسيميا", desc: "اضطراب وراثي في إنتاج الهيموجلوبين شائع في منطقتنا." },
+    ],
+    devices: ["صورة الدم الكاملة CBC", "تحليل فصائل الدم والتوافق", "فحص نخاع العظام", "تحاليل التجلط"],
+    book: "ويليامز لطب الدم (Williams Hematology)", journal: "مجلة Blood",
+    widget: "blood-types", widgetTitle: "مستكشف فصائل الدم وتوافق التبرع",
+  },
+  {
+    id: "spec-dental", title: "الأسنان والفم", tagline: "ابتسامة صحية", color: "#148f77",
+    about: "طب الأسنان يحافظ على الأسنان واللثة وصحة الفم، وهي بوابة الجسم الأولى. التفريش دقيقتين مرتين يوميًا وخيط الأسنان يمنعان معظم التسوس والتهاب اللثة.",
+    conditions: [
+      { name: "تسوس الأسنان", desc: "تآكل المينا بفعل بكتيريا تتغذى على السكريات." },
+      { name: "التهاب اللثة", desc: "نزيف واحمرار بسبب تراكم البلاك والجير." },
+      { name: "حساسية الأسنان", desc: "ألم حاد مع البارد والساخن بسبب انكشاف العاج." },
+      { name: "ضرس العقل المنطمر", desc: "ضرس لا يجد مكانًا للبزوغ فيسبب ألمًا والتهابًا." },
+    ],
+    devices: ["أشعة الأسنان البانوراما", "حشوات وتيجان تجميلية", "زراعة الأسنان", "أجهزة تقويم الأسنان"],
+    book: "تشريح وطب الأسنان – مرجع كاراتزا لأمراض اللثة", journal: "مجلة Journal of Dental Research",
+    widget: "brush-timer", widgetTitle: "مؤقّت تفريش الأسنان دقيقتين",
+  },
+  {
+    id: "spec-children", title: "الأطفال", tagline: "صحة الصغار أولًا", color: "#e67e22",
+    about: "طب الأطفال يتابع نمو الطفل وتطعيماته وتغذيته من الولادة حتى المراهقة. التطعيمات في موعدها والرضاعة الطبيعية والمتابعة الدورية للنمو أساس طفولة صحية.",
+    conditions: [
+      { name: "نزلات البرد والتهاب الأذن", desc: "عدوى شائعة جدًا في السنوات الأولى مع نمو المناعة." },
+      { name: "الربو عند الأطفال", desc: "صفير وسعال متكرر يزيد ليلًا ومع اللعب." },
+      { name: "الإسهال والجفاف", desc: "خطر حقيقي على الصغار ويحتاج تعويض سوائل سريعًا." },
+      { name: "تأخر النمو", desc: "بطء في الطول أو الوزن أو المهارات يستحق التقييم المبكر." },
+    ],
+    devices: ["منحنيات النمو", "جدول التطعيمات", "قياس محيط الرأس", "اختبارات السمع والبصر المبكرة"],
+    book: "نيلسون لطب الأطفال (Nelson Textbook of Pediatrics)", journal: "مجلة Pediatrics",
+    widget: "child-age", widgetTitle: "حاسبة عمر الطفل بالسنوات والشهور",
+  },
+  {
+    id: "spec-pregnancy", title: "الحمل والولادة", tagline: "رحلة تسعة أشهر", color: "#c2185b",
+    about: "طب النساء والتوليد يرافق الأم من قبل الحمل حتى ما بعد الولادة. المتابعة المنتظمة والموجات الصوتية والفيتامينات الموصوفة تجعل الرحلة آمنة للأم والجنين.",
+    conditions: [
+      { name: "سكري الحمل", desc: "ارتفاع سكر الدم أثناء الحمل يحتاج متابعة وغذاء منظمًا." },
+      { name: "تسمم الحمل", desc: "ارتفاع ضغط مع بروتين في البول، ويتطلب متابعة دقيقة." },
+      { name: "فقر دم الحمل", desc: "شائع بسبب زيادة احتياج الحديد، ويُعالج بالمكملات." },
+      { name: "الولادة المبكرة", desc: "ولادة قبل الأسبوع 37 وتحتاج رعاية خاصة للمولود." },
+    ],
+    devices: ["الموجات الصوتية للجنين", "تخطيط نبض الجنين", "تحاليل الحمل الدورية", "قياس ضغط وسكر الأم"],
+    book: "ويليامز لطب التوليد (Williams Obstetrics)", journal: "مجلة Obstetrics & Gynecology",
+    widget: "pregnancy", widgetTitle: "حاسبة موعد الولادة التقريبي",
+  },
+  {
+    id: "spec-nutrition", title: "التغذية", tagline: "غذاؤك دواؤك الأول", color: "#558b2f",
+    about: "علم التغذية يربط الطعام بالصحة والطاقة والوقاية من الأمراض المزمنة. طبق متوازن فيه خضار وبروتين وحبوب كاملة، وسكر وملح أقل، هو أبسط وصفة طويلة العمر.",
+    conditions: [
+      { name: "السمنة", desc: "زيادة مفرطة في دهون الجسم ترفع خطر السكري والقلب." },
+      { name: "نقص فيتامين د", desc: "شائع ويؤثر في العظام والمناعة والمزاج." },
+      { name: "سوء التغذية", desc: "نقص أو اختلال العناصر الغذائية خاصة عند الأطفال." },
+      { name: "حساسية الطعام", desc: "رد فعل مناعي تجاه أطعمة كالفول السوداني واللبن." },
+    ],
+    devices: ["مؤشر كتلة الجسم BMI", "تحليل مكونات الجسم", "تحاليل الفيتامينات والمعادن", "يوميات الغذاء"],
+    book: "كراوس للتغذية العلاجية (Krause's Food & Nutrition Therapy)", journal: "مجلة The American Journal of Clinical Nutrition",
+    widget: "bmi", widgetTitle: "حاسبة مؤشر كتلة الجسم BMI",
+  },
+  {
+    id: "spec-firstaid", title: "الإسعافات الأولية", tagline: "الدقائق التي تنقذ", color: "#d84315",
+    about: "الإسعافات الأولية هي ما تفعله في الدقائق الأولى قبل وصول المساعدة الطبية: تأمين المكان، طلب الإسعاف، والضغط على النزيف، والإنعاش القلبي عند توقف القلب. معرفتها واجب على كل إنسان.",
+    conditions: [
+      { name: "النزيف الشديد", desc: "الضغط المباشر القوي على الجرح حتى وصول الإسعاف." },
+      { name: "الاختناق", desc: "انسداد مجرى الهواء بجسم غريب ويحتاج مناورة سريعة مدروسة." },
+      { name: "الحروق", desc: "تبريد بالماء الجاري الفاتر وعدم وضع مواد غريبة على الحرق." },
+      { name: "توقف القلب", desc: "الضغطات الصدرية الفورية مع طلب الإسعاف تنقذ الحياة." },
+    ],
+    devices: ["جهاز الصدمات القلبية AED", "حقيبة إسعافات أولية", "جبائر تثبيت الكسور", "أقنعة إنعاش"],
+    book: "دليل الإسعافات الأولية – الصليب الأحمر والهلال الأحمر", journal: "مجلة Resuscitation",
+    widget: "first-aid", widgetTitle: "سيناريوهات إسعافات: ماذا تفعل؟",
+  },
+  {
+    id: "spec-mental", title: "الصحة النفسية", tagline: "عقل مطمئن، جسم أقوى", color: "#5e35b1",
+    about: "الصحة النفسية جزء لا يتجزأ من الصحة العامة: النوم الجيد والحركة والعلاقات الطيبة وطلب المساعدة عند الحاجة. الاضطرابات النفسية أمراض حقيقية قابلة للعلاج، وليست ضعفًا في الشخصية.",
+    conditions: [
+      { name: "الاكتئاب", desc: "حزن وفقدان اهتمام وطاقة يستمر أسبوعين فأكثر." },
+      { name: "اضطرابات القلق", desc: "خوف وتوتر مفرط يعيق الحياة اليومية." },
+      { name: "الأرق", desc: "صعوبة النوم أو الاستمرار فيه تؤثر في التركيز والمزاج." },
+      { name: "الاحتراق النفسي", desc: "إنهاك جسدي وعاطفي بسبب ضغط عمل طويل." },
+    ],
+    devices: ["مقاييس تقييم نفسية معتمدة", "جلسات العلاج النفسي", "علاج معرفي سلوكي CBT", "متابعة النوم والنشاط"],
+    book: "كابلان وسادوك للطب النفسي (Kaplan & Sadock's Psychiatry)", journal: "مجلة The Lancet Psychiatry",
+    widget: "breathing", widgetTitle: "تمرين تنفس مهدئ 4-4-4",
+  },
+];
+
+
+const FLASHCARDS = [
+  { id: "fc-ecg", term: "رسم القلب ECG", definition: "تسجيل كهرباء القلب من أقطاب على الجلد، يكشف اضطراب النبض ونقص تروية عضلة القلب.", hint: "كهرباء القلب" },
+  { id: "fc-bmi", term: "مؤشر كتلة الجسم BMI", definition: "الوزن بالكيلوجرام مقسومًا على مربع الطول بالمتر، ومقياس تقريبي لتصنيف الوزن.", hint: "وزن وطول" },
+  { id: "fc-insulin", term: "الإنسولين", definition: "هرمون من البنكرياس يدخل السكر من الدم إلى الخلايا لتوليد الطاقة.", hint: "مفتاح السكر" },
+  { id: "fc-vaccine", term: "اللقاح", definition: "مستحضر يدرّب جهاز المناعة على مقاومة ميكروب قبل أن يصيب الجسم فعليًا.", hint: "تدريب المناعة" },
+  { id: "fc-antibiotic", term: "المضاد الحيوي", definition: "دواء يقتل البكتيريا أو يوقف نموها، ولا يعالج الفيروسات كنزلات البرد.", hint: "ضد البكتيريا فقط" },
+  { id: "fc-mri", term: "الرنين المغناطيسي", definition: "تصوير بمغناطيس قوي وموجات راديو دون أشعة سينية، ممتاز للدماغ والمفاصل.", hint: "مغناطيس لا أشعة" },
+  { id: "fc-hemoglobin", term: "الهيموجلوبين", definition: "بروتين في كرات الدم الحمراء يحمل الأكسجين ويعطي الدم لونه الأحمر.", hint: "حامل الأكسجين" },
+  { id: "fc-artery", term: "الشريان والوريد", definition: "الشريان يحمل الدم من القلب للجسم، والوريد يعيده إلى القلب.", hint: "ذهاب وإياب" },
+  { id: "fc-neuron", term: "الخلية العصبية", definition: "وحدة الجهاز العصبي، تنقل الإشارات كهربائيًا وكيميائيًا بسرعة فائقة.", hint: "سلك الجسم" },
+  { id: "fc-dna", term: "الحمض النووي DNA", definition: "شفرة الحياة الوراثية داخل كل خلية، على شكل حلزون مزدوج.", hint: "كتاب التعليمات" },
+  { id: "fc-stethoscope", term: "السماعة الطبية", definition: "أداة لسماع أصوات القلب والرئة والأمعاء، اخترعها لينيك عام 1816.", hint: "أذن الطبيب" },
+  { id: "fc-anesthesia", term: "التخدير", definition: "إفقاد الإحساس بالألم موضعيًا أو كليًا ليتمكن الجراح من العمل بأمان.", hint: "نوم بلا ألم" },
+  { id: "fc-immune", term: "جهاز المناعة", definition: "شبكة خلايا وأعضاء تميّز الميكروبات وتهاجمها وتتذكرها لسنوات.", hint: "جيش الجسم" },
+  { id: "fc-platelets", term: "الصفائح الدموية", definition: "خلايا صغيرة تسد الجروح وتبدأ تجلط الدم عند النزيف.", hint: "سدّادة الجروح" },
+  { id: "fc-alveoli", term: "الحويصلات الهوائية", definition: "أكياس دقيقة في الرئة يتم عندها تبادل الأكسجين وثاني أكسيد الكربون.", hint: "محطة تبادل الغاز" },
+  { id: "fc-hormone", term: "الهرمون", definition: "رسالة كيميائية تفرزها غدة وتسري في الدم لتنظم وظيفة بعيدة عنها.", hint: "رسالة في الدم" },
+];
+
+
+const TRUSTED_SITES = [
+  {
+    id: "site-who-facts",
+    name: "منظمة الصحة العالمية – صحائف الوقائع",
+    desc: "ملخصات رسمية بالعربية عن الأمراض والموضوعات الصحية، من القلب والسكري إلى صحة الفم والأطفال.",
+    lang: "بالعربية",
+    url: "https://www.who.int/ar/news-room/fact-sheets",
+  },
+  {
+    id: "site-who",
+    name: "منظمة الصحة العالمية – الموقع العربي",
+    desc: "أخبار الصحة العالمية وإرشاداتها وحملاتها، من الجهة الصحية الأعلى في العالم.",
+    lang: "بالعربية",
+    url: "https://www.who.int/ar",
+  },
+  {
+    id: "site-moh",
+    name: "وزارة الصحة السعودية – منصة التوعية",
+    desc: "مواضيع توعوية مبسطة: تغذية ونشاط بدني ونوم وصحة نفسية وأم وطفل وأمراض مزمنة وإسعافات أولية.",
+    lang: "بالعربية",
+    url: "https://www.moh.gov.sa/awarenessplateform/varioustopics/pages/default.aspx",
+  },
+  {
+    id: "site-medline",
+    name: "MedlinePlus – المكتبة الوطنية الأمريكية للطب",
+    desc: "أكبر مكتبة طبية في العالم تقدّم معلومات موثوقة للمرضى عن الأمراض والفحوصات والأدوية، بلا إعلانات.",
+    lang: "بالإنجليزية والإسبانية",
+    url: "https://medlineplus.gov/about/general/aboutmedlineplus",
+  },
+];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const BOOKS=SECTIONS.filter(s=>s.kind==="book");
+const DRAWER_SECTIONS=[...SECTIONS.filter(s=>s.kind==="drawer"),...EXTRA_SECTIONS];
+const ALL_SECTIONS=[...SECTIONS,...EXTRA_SECTIONS];
+const BOOK_ICONS={fields:"🧭",authors:"📖",doctors:"🩺",facts:"💡",achievements:"🏆",degrees:"🎓"};
+const DRAWER_ICONS={history:"🏺","muslim-doctors":"🌙","world-doctors":"🌍",specialties:"🗂️",future:"🚀",innovation:"🤖",flashcards:"🃏",sites:"🔗"};
+const SPEC_ICONS={"spec-heart":"❤️","spec-lungs":"🫁","spec-brain":"🧠","spec-kidney":"🫘","spec-diabetes":"🩸","spec-pressure":"💓","spec-bones":"🦴","spec-eyes":"👁️","spec-blood":"🧪","spec-dental":"🦷","spec-children":"🧒","spec-pregnancy":"🤰","spec-nutrition":"🥗","spec-firstaid":"⛑️","spec-mental":"🧘"};
+const favorites=new Set(), readCards=new Set();
+const totalCards=ALL_SECTIONS.reduce((n,s)=>n+s.cards.length,0)+SPECIALTIES.length;
+
+/* stats + daily fact */
+$("#stats").innerHTML=[BOOKS.length+" كتب على الرف","8 أدراج",SPECIALTIES.length+" تخصصًا طبيًا",totalCards+" بطاقة وتجربة"].map(t=>"<span>"+esc(t)+"</span>").join("");
+let factIdx=(function(){const d=new Date();return (d.getFullYear()*372+d.getMonth()*31+d.getDate())%DAILY_FACTS.length;})();
+function showFact(){$("#dailyFact").textContent=DAILY_FACTS[factIdx%DAILY_FACTS.length];}
+showFact();
+$("#newFact").addEventListener("click",()=>{factIdx=(factIdx+1)%DAILY_FACTS.length;showFact();});
+
+/* shelf */
+(function(){
+  let html="";
+  BOOKS.forEach((b,i)=>{
+    if(i%3===0)html+='<div class="shelf-row">';
+    html+='<button type="button" class="book" data-section="'+b.id+'" style="background:'+b.cover+';color:'+b.ink+'">'
+      +'<span class="frame"><span class="b-ico">'+(BOOK_ICONS[b.id]||"📕")+'</span>'
+      +'<span class="b-title" style="display:block">'+esc(b.title)+'</span>'
+      +'<span class="b-tag" style="display:block">'+esc(b.tagline)+'</span></span>'
+      +'<span class="b-count">'+b.cards.length+' بطاقات</span></button>';
+    if(i%3===2||i===BOOKS.length-1)html+='</div><div class="plank"></div>';
+  });
+  $("#shelf").innerHTML=html;
+})();
+
+/* drawers: 6 sections + flashcards + trusted sites = 8 */
+(function(){
+  const order=["history","muslim-doctors","world-doctors","specialties","future","innovation"];
+  let html=order.map(id=>{
+    const s=DRAWER_SECTIONS.find(x=>x.id===id); if(!s)return "";
+    return '<button type="button" class="drawer" data-section="'+s.id+'"><span class="d-ico">'+(DRAWER_ICONS[id]||"🗄️")+'</span>'
+      +'<span class="d-title" style="display:block">'+esc(s.title)+'</span>'
+      +'<span class="d-tag" style="display:block">'+esc(s.tagline)+'</span><span class="knob" style="display:block"></span></button>';
+  }).join("");
+  html+='<button type="button" class="drawer" data-open="flashcards"><span class="d-ico">🃏</span><span class="d-title" style="display:block">بطاقات التعلم</span><span class="d-tag" style="display:block">'+FLASHCARDS.length+' مصطلحًا طبيًا بقلبة واحدة</span><span class="knob" style="display:block"></span></button>';
+  html+='<button type="button" class="drawer" data-open="sites"><span class="d-ico">🔗</span><span class="d-title" style="display:block">مواقع طبية موثوقة</span><span class="d-tag" style="display:block">مصادر رسمية تقرأ منها بأمان</span><span class="knob" style="display:block"></span></button>';
+  $("#drawers").innerHTML=html;
+})();
+
+/* specialties cabinet */
+$("#specGrid").innerHTML=SPECIALTIES.map(s=>
+  '<button type="button" class="spec" data-spec="'+s.id+'" style="--c:'+s.color+'"><span class="s-ico">'+(SPEC_ICONS[s.id]||"🩺")+'</span>'
+  +'<span class="s-title" style="display:block">'+esc(s.title)+'</span><span class="s-tag" style="display:block">'+esc(s.tagline)+'</span></button>'
+).join("");
+
+/* favorites + progress */
+function refreshProgress(){
+  const pct=totalCards?Math.round(readCards.size/totalCards*100):0;
+  $("#progFill").style.width=pct+"%";
+  $("#progText").textContent="قرأت "+readCards.size+" من "+totalCards+" بطاقة ("+pct+"٪)";
+  $("#favCount").textContent="★ في المفضلة: "+favorites.size;
+  const list=$("#favList");
+  if(!favorites.size){list.innerHTML='<span class="empty">لسه مفيش مفضلة — اضغط نجمة أي بطاقة وهتظهر هنا.</span>';return;}
+  list.innerHTML=[...favorites].map(id=>{
+    const label=favLabel(id);
+    return '<button type="button" class="fav-chip" data-favjump="'+esc(id)+'">★ '+esc(label)+'</button>';
+  }).join("");
+}
+function favLabel(id){
+  for(const s of ALL_SECTIONS){const c=s.cards.find(c=>c.id===id);if(c)return c.title;}
+  const sp=SPECIALTIES.find(s=>s.id===id); if(sp)return "تخصص "+sp.title;
+  return id;
+}
+function favBtn(id){
+  const on=favorites.has(id);
+  return '<button type="button" class="fav-btn'+(on?" on":"")+'" data-fav="'+esc(id)+'" aria-label="المفضلة" title="أضف للمفضلة">'+(on?"★":"☆")+'</button>';
+}
+function readBtn(id){
+  const done=readCards.has(id);
+  return '<button type="button" class="read-btn'+(done?" done":"")+'" data-read="'+esc(id)+'">'+(done?"✓ اتقرأت":"علّم كاتقرأت")+'</button>';
+}
+refreshProgress();
+
+/* overlay */
+const overlay=$("#overlay"), sheet=$("#sheet");
+let widgetCleanup=null;
+function openSheet(html){
+  if(widgetCleanup){widgetCleanup();widgetCleanup=null;}
+  sheet.innerHTML=html;
+  overlay.classList.add("open");
+  overlay.scrollTop=0;
+  document.body.style.overflow="hidden";
+  const c=sheet.querySelector(".close-btn"); if(c)c.focus();
+}
+function closeSheet(){
+  if(widgetCleanup){widgetCleanup();widgetCleanup=null;}
+  overlay.classList.remove("open");
+  document.body.style.overflow="";
+}
+overlay.addEventListener("click",e=>{if(e.target===overlay)closeSheet();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet();});
+
+function cardHTML(c){
+  return '<article class="mcard" id="card-'+esc(c.id)+'">'+favBtn(c.id)
+    +'<h3>'+esc(c.title)+'</h3>'
+    +(c.meta?'<div class="meta">'+esc(c.meta)+'</div>':"")
+    +'<p>'+esc(c.body)+'</p>'+readBtn(c.id)+'</article>';
+}
+function openSection(id,focusCard){
+  const s=ALL_SECTIONS.find(x=>x.id===id); if(!s)return;
+  if(id==="specialties"){ /* guide drawer: cards + jump to cabinet */
+    openSheet(sheetHead(s.cover,s.title,s.tagline,s.intro)
+      +'<div class="sheet-body"><div class="card-grid">'+s.cards.map(cardHTML).join("")+'</div>'
+      +'<h3 class="sub-h">افتح أي تخصص من الخزانة</h3><div class="chips">'
+      +SPECIALTIES.map(sp=>'<button type="button" class="chip" data-spec="'+sp.id+'">'+(SPEC_ICONS[sp.id]||"")+" "+esc(sp.title)+'</button>').join("")
+      +'</div></div>');
+    return;
+  }
+  const body=s.timeline
+    ? '<div class="timeline">'+s.cards.map(cardHTML).join("")+'</div>'
+    : '<div class="card-grid">'+s.cards.map(cardHTML).join("")+'</div>';
+  openSheet(sheetHead(s.cover,s.title,s.tagline,s.intro)+'<div class="sheet-body">'+body+'</div>');
+  if(focusCard){
+    const el=document.getElementById("card-"+focusCard);
+    if(el){el.scrollIntoView({block:"center"});el.style.outline="3px solid var(--gold)";}
+  }
+}
+function sheetHead(bg,title,tag,intro){
+  return '<div class="sheet-head" style="background:linear-gradient(150deg,'+bg+',#123a5f)">'
+    +'<button type="button" class="close-btn" data-close aria-label="إغلاق">✕</button>'
+    +'<h2>'+esc(title)+'</h2><div class="tag">'+esc(tag)+'</div>'
+    +(intro?'<p>'+esc(intro)+'</p>':"")+'</div>';
+}
+function openSpecialty(id){
+  const s=SPECIALTIES.find(x=>x.id===id); if(!s)return;
+  openSheet(sheetHead(s.color,(SPEC_ICONS[s.id]||"🩺")+" طب "+s.title,s.tagline,s.about)
+    +'<div class="sheet-body">'
+    +'<div style="position:relative;min-height:44px">'+favBtn(s.id)+readBtn(s.id)+'</div>'
+    +'<h3 class="sub-h">أشهر الأمراض والحالات</h3><div class="card-grid">'
+    +s.conditions.map(c=>'<article class="mcard"><h3 style="padding-inline-end:0">'+esc(c.name)+'</h3><p>'+esc(c.desc)+'</p></article>').join("")
+    +'</div><h3 class="sub-h">أجهزة وفحوصات التخصص</h3><div class="chips">'
+    +s.devices.map(d=>'<span class="chip">'+esc(d)+'</span>').join("")
+    +'</div><div class="widget" id="widgetBox"><h3>🧪 تجربة تفاعلية: '+esc(s.widgetTitle)+'</h3>'
+    +'<p class="w-note">تجربة تعليمية للتقريب والفهم، وليست تشخيصًا أو بديلًا عن الطبيب.</p><div id="widgetBody"></div></div>'
+    +'<div class="ref-box"><strong>📚 مرجع التخصص:</strong> '+esc(s.book)+'<br><strong>📰 مجلة علمية:</strong> '+esc(s.journal)
+    +'<br><a href="'+esc(WHO_FACT_SHEETS)+'" target="_blank" rel="noopener">صحائف وقائع منظمة الصحة العالمية بالعربية ↗</a></div>'
+    +'</div>');
+  initWidget(s.widget,$("#widgetBody"));
+}
+function openSites(){
+  openSheet(sheetHead("#0e2240","🔗 مواقع طبية موثوقة","اقرأ صحتك من مصادر رسمية","دي مصادر طبية معروفة تقدر ترجع لها بدل الشائعات وصفحات التواصل. اضغط «زيارة الموقع» وهيفتح في تبويب جديد بالمتصفح.")
+    +'<div class="sheet-body">'
+    +TRUSTED_SITES.map(t=>'<div class="site-card"><div style="flex:1;min-width:220px"><h3>'+esc(t.name)+'</h3><div class="lang">'+esc(t.lang)+'</div><p>'+esc(t.desc)+'</p></div>'
+      +'<a class="visit" href="'+esc(t.url)+'" target="_blank" rel="noopener">زيارة الموقع ↗</a></div>').join("")
+    +'</div>');
+}
+function gotoFlashcards(){
+  closeSheet();
+  document.getElementById("flashH").scrollIntoView({behavior:"smooth"});
+}
+
+/* global clicks */
+document.addEventListener("click",e=>{
+  const t=e.target.closest("[data-section],[data-spec],[data-open],[data-close],[data-fav],[data-read],[data-favjump]");
+  if(!t)return;
+  if(t.hasAttribute("data-close")){closeSheet();return;}
+  if(t.dataset.section){openSection(t.dataset.section);return;}
+  if(t.dataset.spec){openSpecialty(t.dataset.spec);return;}
+  if(t.dataset.open==="sites"){openSites();return;}
+  if(t.dataset.open==="flashcards"){gotoFlashcards();return;}
+  if(t.dataset.fav){
+    const id=t.dataset.fav;
+    favorites.has(id)?favorites.delete(id):favorites.add(id);
+    t.classList.toggle("on",favorites.has(id));
+    t.textContent=favorites.has(id)?"★":"☆";
+    refreshProgress();return;
+  }
+  if(t.dataset.read){
+    const id=t.dataset.read;
+    readCards.has(id)?readCards.delete(id):readCards.add(id);
+    t.classList.toggle("done",readCards.has(id));
+    t.textContent=readCards.has(id)?"✓ اتقرأت":"علّم كاتقرأت";
+    refreshProgress();return;
+  }
+  if(t.dataset.favjump){
+    const id=t.dataset.favjump;
+    const sp=SPECIALTIES.find(s=>s.id===id);
+    if(sp){openSpecialty(id);return;}
+    for(const s of ALL_SECTIONS){if(s.cards.some(c=>c.id===id)){openSection(s.id,id);return;}}
+  }
+});
+
+/* instant search */
+const SEARCH_INDEX=[];
+ALL_SECTIONS.forEach(s=>s.cards.forEach(c=>SEARCH_INDEX.push({kind:s.title,title:c.title,snip:c.body,section:s.id,card:c.id})));
+SPECIALTIES.forEach(s=>{
+  SEARCH_INDEX.push({kind:"تخصص طبي",title:"طب "+s.title,snip:s.about,spec:s.id});
+  s.conditions.forEach(c=>SEARCH_INDEX.push({kind:"طب "+s.title,title:c.name,snip:c.desc,spec:s.id}));
+});
+FLASHCARDS.forEach(f=>SEARCH_INDEX.push({kind:"بطاقة تعلم",title:f.term,snip:f.definition,flash:f.id}));
+const norm=s=>s.toLowerCase().replace(/[ً-ٰٟ]/g,"").replace(/[إأآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي");
+const searchInput=$("#search"), resultsBox=$("#results");
+searchInput.addEventListener("input",()=>{
+  const q=norm(searchInput.value.trim());
+  if(q.length<2){resultsBox.hidden=true;resultsBox.innerHTML="";return;}
+  const hits=SEARCH_INDEX.filter(x=>norm(x.title+" "+x.snip+" "+x.kind).includes(q)).slice(0,12);
+  resultsBox.innerHTML=hits.length?hits.map((h,i)=>
+    '<button type="button" data-hit="'+i+'"><span class="r-kind">'+esc(h.kind)+'</span> · <span class="r-title">'+esc(h.title)+'</span><span class="r-snip">'+esc(h.snip)+'</span></button>'
+  ).join(""):'<div class="none">مفيش نتيجة مطابقة — جرّب كلمة تانية زي «قلب» أو «ابن سينا».</div>';
+  resultsBox.hidden=false;
+  resultsBox.querySelectorAll("[data-hit]").forEach(btn=>btn.addEventListener("click",()=>{
+    const h=hits[+btn.dataset.hit];
+    resultsBox.hidden=true;searchInput.value="";
+    if(h.spec)openSpecialty(h.spec);
+    else if(h.flash){showFlash(FLASHCARDS.findIndex(f=>f.id===h.flash));gotoFlashcards();}
+    else openSection(h.section,h.card);
+  }));
+});
+document.addEventListener("click",e=>{if(!e.target.closest(".searchbar"))resultsBox.hidden=true;});
+
+/* quiz with stars */
+let quizIdx=0, quizScore=0, quizAnswered=false;
+function renderQuiz(){
+  const p=$("#quizPanel");
+  if(quizIdx>=QUIZ.length){
+    const stars=quizScore===QUIZ.length?3:quizScore>=QUIZ.length-2?2:quizScore>=Math.ceil(QUIZ.length/2)?1:0;
+    p.innerHTML='<div style="text-align:center"><div class="stars">'+"★".repeat(stars)+"☆".repeat(3-stars)+'</div>'
+      +'<p class="quiz-q">نتيجتك: '+quizScore+" من "+QUIZ.length+'</p>'
+      +'<p>'+(stars===3?"ممتاز! إنت جاهز تبقى أمين المكتبة الطبية 🏅":stars===2?"قريب جدًا من الكمال، كمّل قراءة في الرف والأدراج.":stars===1?"بداية كويسة — جرّب تقرأ كتابًا وترجع تحاول.":"متزعلش، المكتبة كلها قدامك… اقرأ وحاول تاني!")+'</p>'
+      +'<button type="button" class="btn" id="quizRestart">العب من الأول</button></div>';
+    $("#quizRestart").addEventListener("click",()=>{quizIdx=0;quizScore=0;renderQuiz();});
+    return;
+  }
+  const q=QUIZ[quizIdx]; quizAnswered=false;
+  p.innerHTML='<div class="quiz-meta"><span>السؤال '+(quizIdx+1)+" من "+QUIZ.length+'</span><span>نقاطك: '+quizScore+' ⭐</span></div>'
+    +'<p class="quiz-q">'+esc(q.question)+'</p><div class="opts">'
+    +q.options.map((o,i)=>'<button type="button" class="opt" data-opt="'+i+'">'+esc(o)+'</button>').join("")
+    +'</div><div id="quizAfter"></div>';
+  p.querySelectorAll("[data-opt]").forEach(btn=>btn.addEventListener("click",()=>{
+    if(quizAnswered)return; quizAnswered=true;
+    const pick=+btn.dataset.opt, right=pick===q.answer;
+    if(right)quizScore++;
+    const qs=$("#quizScore");if(qs)qs.textContent="نقاطك: "+quizScore+" ⭐";
+    p.querySelectorAll("[data-opt]").forEach(b=>{
+      b.disabled=true;
+      if(+b.dataset.opt===q.answer)b.classList.add("correct");
+      else if(b===btn)b.classList.add("wrong");
+    });
+    $("#quizAfter").innerHTML='<div class="explain">'+(right?"✅ إجابة صح! ":"❌ مش دي. ")+esc(q.explanation)+'</div>'
+      +'<p style="margin:14px 0 0"><button type="button" class="btn" id="quizNext">'+(quizIdx===QUIZ.length-1?"شوف النتيجة":"السؤال اللي بعده")+'</button></p>';
+    $("#quizNext").addEventListener("click",()=>{quizIdx++;renderQuiz();});
+  }));
+}
+renderQuiz();
+
+/* flashcards */
+let flashIdx=0, flashFlipped=false;
+function showFlash(i){
+  flashIdx=((i%FLASHCARDS.length)+FLASHCARDS.length)%FLASHCARDS.length;
+  flashFlipped=false; renderFlash();
+}
+function renderFlash(){
+  const f=FLASHCARDS[flashIdx];
+  $("#flashPanel").innerHTML=
+    '<button type="button" class="flash'+(flashFlipped?" flipped":"")+'" id="flashCard" aria-label="بطاقة تعلم، اضغط لقلبها"><span class="flash-inner" style="display:block">'
+    +'<span class="face front"><span class="hint">تلميح: '+esc(f.hint)+'</span><span class="term">'+esc(f.term)+'</span><span class="tap">اضغط لقلب البطاقة 👆</span></span>'
+    +'<span class="face back"><span class="term" style="font-size:1.4rem;color:var(--navy)">'+esc(f.term)+'</span><span>'+esc(f.definition)+'</span></span>'
+    +'</span></button>'
+    +'<div class="flash-nav"><button type="button" class="btn ghost" id="flashPrev">→ اللي قبلها</button>'
+    +'<span>بطاقة '+(flashIdx+1)+" من "+FLASHCARDS.length+'</span>'
+    +'<button type="button" class="btn ghost" id="flashNext">اللي بعدها ←</button>'
+    +'<button type="button" class="btn teal" id="flashShuffle">🔀 اخلط</button></div>';
+  $("#flashCard").addEventListener("click",()=>{flashFlipped=!flashFlipped;$("#flashCard").classList.toggle("flipped",flashFlipped);});
+  $("#flashPrev").addEventListener("click",()=>showFlash(flashIdx-1));
+  $("#flashNext").addEventListener("click",()=>showFlash(flashIdx+1));
+  $("#flashShuffle").addEventListener("click",()=>showFlash(Math.floor(Math.random()*FLASHCARDS.length)));
+}
+renderFlash();
+
+/* interactive widgets (one per specialty) */
+function num(el){const v=parseFloat(el.value);return isNaN(v)?null:v;}
+function initWidget(kind,box){
+  const timers=[];
+  widgetCleanup=()=>timers.forEach(t=>{clearInterval(t);clearTimeout(t);});
+  const later=(fn,ms)=>{const t=setTimeout(fn,ms);timers.push(t);return t;};
+  const every=(fn,ms)=>{const t=setInterval(fn,ms);timers.push(t);return t;};
+  const out=html=>{box.querySelector(".out").innerHTML=html;};
+
+  if(kind==="heart-rate"){
+    box.innerHTML='<label>عمرك بالسنوات <input type="number" id="wAge" min="5" max="100" placeholder="مثال: 20"></label><p><button type="button" class="btn" id="wGo">احسب نبضي المستهدف</button></p><div class="out"></div>';
+    box.querySelector("#wGo").addEventListener("click",()=>{
+      const a=num(box.querySelector("#wAge"));
+      if(!a||a<5||a>100){out("اكتب عمرًا صحيحًا بين 5 و100.");return;}
+      const max=220-a;
+      out("أقصى نبض تقريبي لعمرك: <strong>"+max+"</strong> نبضة/دقيقة.<br>منطقة حرق الدهون (50–70٪): <strong>"+Math.round(max*.5)+"–"+Math.round(max*.7)+"</strong> · منطقة اللياقة القلبية (70–85٪): <strong>"+Math.round(max*.7)+"–"+Math.round(max*.85)+"</strong> نبضة/دقيقة.");
+    });
+  }
+  else if(kind==="breath-counter"){
+    let count=0,running=false;
+    box.innerHTML='<p>اضغط «ابدأ» ثم اضغط الزر الكبير مع كل نَفَس لمدة 15 ثانية.</p><p><button type="button" class="btn" id="wStart">ابدأ العدّ</button></p><button type="button" class="big-tap" id="wTap" disabled>🌬️ نَفَس</button><div class="out"></div>';
+    const tap=box.querySelector("#wTap"),start=box.querySelector("#wStart");
+    start.addEventListener("click",()=>{
+      count=0;running=true;tap.disabled=false;start.disabled=true;tap.textContent="🌬️ نَفَس (0)";
+      out("بيعدّ… اضغط مع كل شهيق.");
+      later(()=>{running=false;tap.disabled=true;start.disabled=false;start.textContent="عدّ من جديد";
+        out("أنفاسك في 15 ثانية: <strong>"+count+"</strong> ← معدلك التقريبي <strong>"+(count*4)+"</strong> نَفَس/دقيقة. الطبيعي للبالغ وقت الراحة نحو 12–20.");
+      },15000);
+    });
+    tap.addEventListener("click",()=>{if(running){count++;tap.textContent="🌬️ نَفَس ("+count+")";}});
+  }
+  else if(kind==="reaction"){
+    box.innerHTML='<p>اضغط «ابدأ»، واستنى لما الزر يبقى أخضر، واضغطه بأسرع ما يمكن.</p><button type="button" class="big-tap" id="wReact">ابدأ الاختبار</button><div class="out"></div>';
+    const btn=box.querySelector("#wReact");let state="idle",t0=0,timer=null;
+    btn.addEventListener("click",()=>{
+      if(state==="idle"||state==="done"){
+        state="wait";btn.textContent="استنى الأخضر…";btn.style.background="#fbe4e1";btn.style.borderColor="var(--red)";
+        timer=later(()=>{state="go";t0=performance.now();btn.textContent="اضغط دلوقتي!";btn.style.background="#e2f4e4";btn.style.borderColor="#2e9e4f";},1200+Math.random()*2800);
+      }else if(state==="wait"){
+        clearTimeout(timer);state="idle";btn.textContent="بدري قوي! اضغط للبدء من جديد";btn.style.background="";btn.style.borderColor="";
+        out("ضغطت قبل الأخضر — ده اسمه انطلاق خاطئ، حتى الأبطال بيقعوا فيه.");
+      }else if(state==="go"){
+        const ms=Math.round(performance.now()-t0);state="done";
+        btn.textContent="العب تاني";btn.style.background="";btn.style.borderColor="";
+        out("سرعة رد فعلك: <strong>"+ms+" مللي ثانية</strong>. "+(ms<220?"برق! أسرع من معظم الناس ⚡":ms<300?"سريع، حول المتوسط البشري.":"طبيعي تمامًا، التمرين بيحسّنها."));
+      }
+    });
+  }
+  else if(kind==="water"){
+    box.innerHTML='<label>وزنك بالكيلوجرام <input type="number" id="wKg" min="10" max="300" placeholder="مثال: 70"></label><p><button type="button" class="btn" id="wGo">احسب احتياجي</button></p><div class="out"></div>';
+    box.querySelector("#wGo").addEventListener("click",()=>{
+      const kg=num(box.querySelector("#wKg"));
+      if(!kg||kg<10){out("اكتب وزنًا صحيحًا.");return;}
+      const ml=Math.round(kg*35);
+      out("احتياجك التقريبي: <strong>"+ml.toLocaleString("ar-EG")+" مل</strong> يوميًا، يعني نحو <strong>"+(ml/250).toFixed(1)+"</strong> كوب (الكوب 250 مل). بيزيد مع الحر والرياضة والحمى.");
+    });
+  }
+  else if(kind==="glucose"){
+    box.innerHTML='<label>القيمة <input type="number" id="wVal" step="any" placeholder="مثال: 100"></label><label>الوحدة <select id="wUnit"><option value="mg">mg/dL (الأشيع في مصر)</option><option value="mmol">mmol/L</option></select></label><p><button type="button" class="btn" id="wGo">حوّل</button></p><div class="out"></div>';
+    box.querySelector("#wGo").addEventListener("click",()=>{
+      const v=num(box.querySelector("#wVal")),u=box.querySelector("#wUnit").value;
+      if(v===null||v<=0){out("اكتب قيمة صحيحة.");return;}
+      if(u==="mg")out(v+" mg/dL = <strong>"+(v/18).toFixed(1)+" mmol/L</strong>. للعلم: الصائم الطبيعي غالبًا أقل من 100 mg/dL، والتشخيص دايمًا عند الطبيب.");
+      else out(v+" mmol/L = <strong>"+Math.round(v*18)+" mg/dL</strong>. للعلم: الصائم الطبيعي غالبًا أقل من 5.6 mmol/L، والتشخيص دايمًا عند الطبيب.");
+    });
+  }
+  else if(kind==="blood-pressure"){
+    box.innerHTML='<label>الرقم العلوي (الانقباضي) <input type="number" id="wSys" placeholder="مثال: 120"></label><label>الرقم السفلي (الانبساطي) <input type="number" id="wDia" placeholder="مثال: 80"></label><p><button type="button" class="btn" id="wGo">صنّف القراءة</button></p><div class="out"></div>';
+    box.querySelector("#wGo").addEventListener("click",()=>{
+      const s=num(box.querySelector("#wSys")),d=num(box.querySelector("#wDia"));
+      if(!s||!d){out("اكتب الرقمين.");return;}
+      let cat;
+      if(s>=180||d>=120)cat="مرتفع جدًا — لو معاه ألم صدر أو ضيق نفس أو ضعف مفاجئ، اطلب إسعاف فورًا.";
+      else if(s>=140||d>=90)cat="في نطاق ارتفاع ضغط الدم (مرحلة ثانية تقريبًا) — يحتاج متابعة طبية.";
+      else if(s>=130||d>=80)cat="في نطاق ارتفاع ضغط الدم (مرحلة أولى تقريبًا) — تابع مع طبيب وقلّل الملح.";
+      else if(s>=120)cat="مرتفع قليلًا عن المثالي — نمط حياة صحي وقياس دوري.";
+      else if(s<90||d<60)cat="منخفض — لو معاه دوخة أو إغماء راجع طبيبًا.";
+      else cat="في النطاق الطبيعي غالبًا 👍";
+      out("قراءتك "+s+"/"+d+": <strong>"+cat+"</strong><br>تصنيف تعليمي تقريبي من قراءة واحدة، والتشخيص يحتاج قياسات متكررة عند الطبيب.");
+    });
+  }
+  else if(kind==="balance"){
+    let startT=0,running=false,best=0;
+    box.innerHTML='<p>اقف جنب حيطة للأمان، ارفع قدم واحدة، واضغط «ابدأ»… واضغط «وقفت» أول ما تنزّلها.</p><p><button type="button" class="btn" id="wGo">ابدأ التوازن</button></p><div class="out"></div>';
+    const btn=box.querySelector("#wGo");
+    btn.addEventListener("click",()=>{
+      if(!running){running=true;startT=Date.now();btn.textContent="وقفت! ✋";out("بتتوازن دلوقتي… ركّز على نقطة ثابتة قدامك.");}
+      else{running=false;const sec=((Date.now()-startT)/1000).toFixed(1);best=Math.max(best,+sec);btn.textContent="حاول تاني";
+        out("صمدت <strong>"+sec+" ثانية</strong>"+(best>sec?" (أحسن رقم لك: "+best+")":" — رقم قياسي جديد! 🏅")+" التوازن بيتحسن بالتمرين، وبيقل طبيعيًا مع العمر.");}
+    });
+  }
+  else if(kind==="eye-chart"){
+    const letters="EFPTOZLPED";
+    function draw(){
+      let html='<p>غطّي عين واحدة واقرأ الحروف من الأكبر للأصغر، من مسافة نحو 3 أمتار.</p>';
+      [44,34,26,19,14,10].forEach((size,row)=>{
+        let line="";for(let i=0;i<row+2;i++)line+=letters[Math.floor(Math.random()*letters.length)];
+        html+='<div class="eye-line" style="font-size:'+size+'px">'+line+'</div>';
+      });
+      html+='<p style="text-align:center"><button type="button" class="btn" id="wNew">حروف جديدة</button></p><div class="out">دي لوحة تمرين للفضول، مش فحص نظر — الفحص الحقيقي عند طبيب العيون.</div>';
+      box.innerHTML=html;
+      box.querySelector("#wNew").addEventListener("click",draw);
+    }
+    draw();
+  }
+  else if(kind==="blood-types"){
+    const give={"O-":["الكل"],"O+":["O+","A+","B+","AB+"],"A-":["A-","A+","AB-","AB+"],"A+":["A+","AB+"],"B-":["B-","B+","AB-","AB+"],"B+":["B+","AB+"],"AB-":["AB-","AB+"],"AB+":["AB+"]};
+    const recv={"O-":["O-"],"O+":["O-","O+"],"A-":["O-","A-"],"A+":["O-","O+","A-","A+"],"B-":["O-","B-"],"B+":["O-","O+","B-","B+"],"AB-":["O-","A-","B-","AB-"],"AB+":["الكل"]};
+    box.innerHTML='<label>فصيلة دمك <select id="wType">'+Object.keys(give).map(t=>'<option>'+t+'</option>').join("")+'</select></label><p><button type="button" class="btn" id="wGo">اعرف التوافق</button></p><div class="out"></div>';
+    box.querySelector("#wGo").addEventListener("click",()=>{
+      const t=box.querySelector("#wType").value;
+      out("فصيلة <strong>"+t+"</strong> تتبرع لـ: <strong>"+give[t].join("، ")+"</strong> · وتستقبل من: <strong>"+recv[t].join("، ")+"</strong>."
+        +(t==="O-"?" عشان كده O- هو «المتبرع العام» وبيتنقذ بيه في الطوارئ.":t==="AB+"?" عشان كده AB+ هو «المستقبل العام».":"")
+        +"<br>توافق كرات الدم الحمراء تعليميًا، ونقل الدم الفعلي يتم بفحوصات معملية دقيقة.");
+    });
+  }
+  else if(kind==="brush-timer"){
+    let left=120,timer=null;
+    const zones=["الربع العلوي الأيمن","الربع العلوي الأيسر","الربع السفلي الأيسر","الربع السفلي الأيمن"];
+    box.innerHTML='<p>دقيقتان كاملتان، 30 ثانية لكل ربع من الفم. حضّر فرشتك واضغط ابدأ.</p><div class="quiz-q" id="wClock" style="text-align:center;font-size:2.2rem">2:00</div><p style="text-align:center"><button type="button" class="btn" id="wGo">ابدأ التفريش 🪥</button> <button type="button" class="btn ghost" id="wReset">تصفير</button></p><div class="out"></div>';
+    const clock=box.querySelector("#wClock"),btn=box.querySelector("#wGo");
+    function paint(){clock.textContent=Math.floor(left/60)+":"+String(left%60).padStart(2,"0");}
+    btn.addEventListener("click",()=>{
+      if(timer){clearInterval(timer);timer=null;btn.textContent="كمّل";return;}
+      btn.textContent="إيقاف مؤقت";
+      timer=every(()=>{
+        left--;paint();
+        if(left>0&&left%30===0)out("انقل لـ: <strong>"+zones[4-left/30]+"</strong>");
+        if(left<=0){clearInterval(timer);timer=null;btn.textContent="ابدأ من جديد";left=120;paint();out("خلصت الدقيقتين! أسنانك بتشكرك 🦷✨ متنساش الخيط مرة يوميًا.");}
+      },1000);
+      timers.push(timer);
+    });
+    box.querySelector("#wReset").addEventListener("click",()=>{if(timer)clearInterval(timer);timer=null;left=120;paint();btn.textContent="ابدأ التفريش 🪥";out("");});
+  }
+  else if(kind==="child-age"){
+    box.innerHTML='<label>تاريخ ميلاد الطفل <input type="date" id="wDob"></label><p><button type="button" class="btn" id="wGo">احسب العمر</button></p><div class="out"></div>';
+    box.querySelector("#wGo").addEventListener("click",()=>{
+      const v=box.querySelector("#wDob").value;
+      if(!v){out("اختار تاريخ الميلاد.");return;}
+      const dob=new Date(v+"T00:00:00"),now=new Date();
+      if(dob>now){out("التاريخ ده في المستقبل!");return;}
+      let y=now.getFullYear()-dob.getFullYear(),m=now.getMonth()-dob.getMonth(),d=now.getDate()-dob.getDate();
+      if(d<0){m--;d+=new Date(now.getFullYear(),now.getMonth(),0).getDate();}
+      if(m<0){y--;m+=12;}
+      const days=Math.floor((now-dob)/86400000);
+      out("عمر الطفل: <strong>"+y+" سنة و"+m+" شهر و"+d+" يوم</strong> (إجمالي "+days.toLocaleString("ar-EG")+" يوم). متابعة النمو والتطعيمات عند طبيب الأطفال.");
+    });
+  }
+  else if(kind==="pregnancy"){
+    box.innerHTML='<label>أول يوم في آخر دورة شهرية <input type="date" id="wLmp"></label><p><button type="button" class="btn" id="wGo">احسب موعد الولادة التقريبي</button></p><div class="out"></div>';
+    box.querySelector("#wGo").addEventListener("click",()=>{
+      const v=box.querySelector("#wLmp").value;
+      if(!v){out("اختاري التاريخ.");return;}
+      const lmp=new Date(v+"T00:00:00"),now=new Date();
+      const due=new Date(lmp.getTime()+280*86400000);
+      const weeks=Math.floor((now-lmp)/(7*86400000));
+      const fmt=d=>d.toLocaleDateString("ar-EG",{year:"numeric",month:"long",day:"numeric"});
+      out("موعد الولادة التقريبي: <strong>"+fmt(due)+"</strong>"+(weeks>=0&&weeks<=45?" · عمر الحمل الآن نحو <strong>"+weeks+" أسبوع</strong>.":"")
+        +"<br>تقدير بقاعدة الـ280 يومًا، والمتابعة والسونار عند الطبيب هما الأدق.");
+    });
+  }
+  else if(kind==="bmi"){
+    box.innerHTML='<label>الوزن بالكيلوجرام <input type="number" id="wKg" placeholder="مثال: 70"></label><label>الطول بالسنتيمتر <input type="number" id="wCm" placeholder="مثال: 170"></label><p><button type="button" class="btn" id="wGo">احسب مؤشر كتلة الجسم</button></p><div class="out"></div>';
+    box.querySelector("#wGo").addEventListener("click",()=>{
+      const kg=num(box.querySelector("#wKg")),cm=num(box.querySelector("#wCm"));
+      if(!kg||!cm||cm<80){out("اكتب وزنًا وطولًا صحيحين.");return;}
+      const bmi=kg/Math.pow(cm/100,2);
+      const cat=bmi<18.5?"أقل من الطبيعي":bmi<25?"في النطاق الطبيعي 👍":bmi<30?"زيادة وزن":"سمنة — تستحق متابعة طبية";
+      out("مؤشر كتلة جسمك: <strong>"+bmi.toFixed(1)+"</strong> — "+cat+".<br>مقياس تقريبي للبالغين لا يفرّق بين العضلات والدهون، فلا يغني عن تقييم الطبيب.");
+    });
+  }
+  else if(kind==="first-aid"){
+    const scenarios=[
+      {q:"شخص وقع ومش بيرد ومش بيتنفس طبيعي. أول خطوة؟",opts:["أديله مية يشرب","أتصل بالإسعاف وأبدأ إنعاش قلبي لو متدرب","أهزّه جامد لحد ما يفوق"],a:1,why:"الاتصال بالإسعاف فورًا والبدء بالضغطات الصدرية لو متدرب ينقذ الحياة، وكل دقيقة بتفرق."},
+      {q:"جرح بينزف بغزارة في الذراع. تعمل إيه؟",opts:["أضغط على الجرح بقماشة نظيفة وأرفع الذراع","أحط تراب على الجرح","أستنى النزيف يقف لوحده"],a:0,why:"الضغط المباشر المستمر ورفع الطرف بيقللوا النزيف لحد وصول الإسعاف."},
+      {q:"حرق بسيط من مية سخنة. الصح؟",opts:["أدهنه بمعجون أسنان","أحط تلج مباشرة","أبرّده بمية جارية فاترة 10 دقائق"],a:2,why:"المية الجارية الفاترة تبرد الحرق وتقلل تلف الجلد، والمعجون والتلج المباشر يضرّوا."}
+    ];
+    let i=0,score=0;
+    function draw(){
+      if(i>=scenarios.length){box.innerHTML='<div class="out">نتيجتك: <strong>'+score+" من "+scenarios.length+'</strong>. الإسعافات مهارة بتتنمى بدورة معتمدة — فكّر تاخد واحدة، ممكن تنقذ حياة.</div><p><button type="button" class="btn" id="wAgain">العب تاني</button></p>';
+        box.querySelector("#wAgain").addEventListener("click",()=>{i=0;score=0;draw();});return;}
+      const s=scenarios[i];
+      box.innerHTML='<div class="quiz-meta"><span>سيناريو '+(i+1)+" من "+scenarios.length+'</span><span>نقاطك: '+score+'</span></div>'
+        +'<p class="quiz-q" style="font-size:1.1rem">'+esc(s.q)+'</p><div class="opts" style="grid-template-columns:1fr">'
+        +s.opts.map((o,j)=>'<button type="button" class="opt" data-o="'+j+'">'+esc(o)+'</button>').join("")+'</div><div class="out"></div>';
+      box.querySelectorAll("[data-o]").forEach(b=>b.addEventListener("click",()=>{
+        const pick=+b.dataset.o,right=pick===s.a;if(right)score++;
+        box.querySelectorAll("[data-o]").forEach(x=>{x.disabled=true;if(+x.dataset.o===s.a)x.classList.add("correct");else if(x===b)x.classList.add("wrong");});
+        out((right?"✅ صح! ":"❌ الصح متعلّم بالأخضر. ")+esc(s.why)+' <button type="button" class="btn" id="wNext" style="margin-inline-start:8px">اللي بعده</button>');
+        box.querySelector("#wNext").addEventListener("click",()=>{i++;draw();});
+      }));
+    }
+    draw();
+  }
+  else if(kind==="breathing"){
+    let cycles=0,running=false,timer=null;
+    box.innerHTML='<p>تمرين 4-4-4: شهيق 4 ثوانٍ، حبس 4، زفير 4. اقعد مرتاح واضغط ابدأ.</p><div class="breath-circle" id="wCircle">جاهز؟</div><p style="text-align:center"><button type="button" class="btn" id="wGo">ابدأ التنفس 🧘</button></p><div class="out"></div>';
+    const circle=box.querySelector("#wCircle"),btn=box.querySelector("#wGo");
+    function phase(name,scale,next){
+      if(!running)return;
+      circle.textContent=name;circle.style.transform="scale("+scale+")";
+      timer=later(next,4000);
+    }
+    function cycle(){
+      phase("شهيق…",1.35,()=>phase("احبس…",1.35,()=>phase("زفير…",1,()=>{
+        cycles++;out("أكملت <strong>"+cycles+"</strong> دورة تنفس. كمّل لحد ما تحس بهدوء، واضغط إيقاف وقت ما تحب.");
+        cycle();
+      })));
+    }
+    btn.addEventListener("click",()=>{
+      if(running){running=false;clearTimeout(timer);circle.textContent="أحسنت 🌿";circle.style.transform="scale(1)";btn.textContent="ابدأ من جديد";}
+      else{running=true;btn.textContent="إيقاف";cycle();}
+    });
+  }
+  else{
+    box.innerHTML='<div class="out">تجربة هذا التخصص قيد التحضير.</div>';
+  }
+}
+</script>
+</body>
+</html>
